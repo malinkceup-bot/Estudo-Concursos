@@ -526,6 +526,74 @@
     .dash-hero { padding: 18px 16px; }
     .dash-hero-titulo { font-size: 1.25rem; }
   }
+
+  /* ================================================================
+     MINHA ROTINA + NAVEGAÇÃO INFERIOR (celular)
+     ================================================================ */
+  .rot-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .rot-chip { background: var(--surface2); border: 1px solid var(--border); color: var(--text2); padding: 9px 16px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; cursor: pointer; min-height: 40px; transition: all 0.2s; }
+  .rot-chip:hover { border-color: var(--accent); color: var(--text); }
+  .rot-chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .rot-barra { position: relative; height: 38px; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .rot-fatia { position: absolute; top: 0; bottom: 0; opacity: 0.92; border-right: 1px solid rgba(0,0,0,0.25); }
+  .rot-eixo { position: relative; height: 16px; margin: 6px 0 14px; font-size: 0.68rem; color: var(--text2); }
+  .rot-eixo span { position: absolute; transform: translateX(-50%); }
+  .rot-resumo { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .rot-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--surface2); border: 1px solid var(--border); border-radius: 999px; padding: 5px 11px; font-size: 0.78rem; }
+  .rot-aviso { display: flex; gap: 10px; align-items: flex-start; font-size: 0.8rem; line-height: 1.45; padding: 10px 12px; border-radius: 10px; margin-bottom: 10px; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.35); color: var(--text); }
+  .rot-aviso > i { margin-top: 2px; color: var(--yellow); }
+  .rot-aviso.erro { background: rgba(239,68,68,0.1); border-color: rgba(239,68,68,0.4); }
+  .rot-aviso.erro > i { color: var(--red); }
+  .rot-aviso.info { background: rgba(79,142,247,0.1); border-color: rgba(79,142,247,0.35); }
+  .rot-aviso.info > i { color: var(--accent); }
+  .rot-aviso.ok { background: rgba(34,197,94,0.1); border-color: rgba(34,197,94,0.35); }
+  .rot-aviso.ok > i { color: var(--green); }
+  .rot-bloco { display: flex; align-items: center; gap: 10px; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 8px 10px 12px; margin-bottom: 8px; }
+  .rot-bloco-hora { font-size: 0.78rem; font-weight: 700; white-space: nowrap; min-width: 88px; }
+  .rot-bloco-corpo { flex: 1; min-width: 0; }
+  .rot-bloco-titulo { font-size: 0.88rem; font-weight: 600; overflow-wrap: anywhere; }
+  .rot-bloco-sub { font-size: 0.72rem; color: var(--text2); margin-top: 2px; }
+  .rot-bloco button { background: none; border: none; color: var(--text2); cursor: pointer; min-width: 36px; min-height: 36px; border-radius: 8px; }
+  .rot-bloco button:hover { color: var(--accent); background: var(--surface); }
+  .rot-dia { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border-radius: 10px; background: var(--surface2); border: 1px solid var(--border); margin-bottom: 8px; }
+  .rot-dia.hoje { border-color: var(--accent); }
+  .rot-dia-nome { font-weight: 700; font-size: 0.88rem; min-width: 46px; }
+  .rot-hoje { display: block; font-size: 0.6rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; }
+  .rot-tog { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .rot-tog button { background: var(--surface); border: none; color: var(--text2); font-size: 0.78rem; font-weight: 600; padding: 8px 12px; min-height: 36px; cursor: pointer; }
+  .rot-tog button.on { background: var(--accent); color: #fff; }
+  .rot-tog button.on.folga { background: var(--green); }
+  .rot-dia-nums { display: flex; gap: 14px; font-size: 0.8rem; font-weight: 600; margin-left: auto; }
+
+  #bottom-nav { display: none; }
+  #mais-sheet { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 95; align-items: flex-end; }
+  #mais-sheet.open { display: flex; }
+  .mais-folha { width: 100%; background: var(--surface); border-top: 1px solid var(--border); border-radius: 16px 16px 0 0; padding: 18px 14px calc(18px + env(safe-area-inset-bottom, 0px)); }
+  .mais-titulo { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text2); margin: 0 4px 12px; }
+  .mais-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .mais-item { display: flex; flex-direction: column; align-items: center; gap: 7px; background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 6px; color: var(--text); font-size: 0.78rem; font-weight: 600; cursor: pointer; min-height: 72px; }
+  .mais-item i { font-size: 1.15rem; color: var(--accent); }
+  .mais-item.sair, .mais-item.sair i { color: var(--red); }
+
+  @media (max-width: 768px) {
+    .nav-tabs .nav-tab { display: none; }
+    #bottom-nav {
+      display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px)); gap: 4px;
+    }
+    #bottom-nav button {
+      flex: 1; background: none; border: none; color: var(--text2); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 3px; font-size: 0.68rem; font-weight: 600;
+      padding: 6px 2px; border-radius: 10px; min-height: 52px; cursor: pointer;
+    }
+    #bottom-nav button i { font-size: 1.15rem; }
+    #bottom-nav button.active { color: var(--accent); background: rgba(79,142,247,0.12); }
+    main { padding-bottom: 96px; }
+    .notif { bottom: 84px; right: 12px; transform: translateY(220px); }
+    .rot-dia-nums { margin-left: 0; width: 100%; }
+    .rot-bloco-hora { min-width: 80px; font-size: 0.74rem; }
+  }
 </style>
 </head>
 <body>
@@ -950,6 +1018,7 @@ for each row execute function restringir_cadastro_email();</pre>
     <button class="nav-tab" onclick="goPage('edital')"><i class="fas fa-book-open"></i> <span>Edital</span></button>
     <button class="nav-tab" onclick="goPage('redacao')"><i class="fas fa-feather-alt"></i> <span>Redação</span></button>
     <button class="nav-tab" onclick="goPage('concurso')"><i class="fas fa-graduation-cap"></i> <span>Concurso</span></button>
+    <button class="nav-tab" onclick="goPage('rotina')"><i class="fas fa-calendar-check"></i> <span>Rotina</span></button>
     <div id="nav-sino-concurso" class="nav-sino-wrap">
       <button class="nav-sino">
         <i class="fas fa-bell"></i>
@@ -961,6 +1030,30 @@ for each row execute function restringir_cadastro_email();</pre>
     <button class="nav-tab" onclick="fazerLogout()" style="color:var(--red)" title="Sair"><i class="fas fa-sign-out-alt"></i></button>
   </div>
 </nav>
+
+<!-- NAVEGAÇÃO INFERIOR (só aparece no celular) -->
+<div id="bottom-nav">
+  <button data-page="dashboard" class="active" onclick="goPage('dashboard')"><i class="fas fa-home"></i><span>Início</span></button>
+  <button data-page="questoes" onclick="goPage('questoes')"><i class="fas fa-list"></i><span>Questões</span></button>
+  <button data-page="simulado" onclick="goPage('simulado')"><i class="fas fa-brain"></i><span>Simulado</span></button>
+  <button data-page="rotina" onclick="goPage('rotina')"><i class="fas fa-calendar-check"></i><span>Rotina</span></button>
+  <button id="bn-mais" onclick="abrirMais()"><i class="fas fa-ellipsis"></i><span>Mais</span></button>
+</div>
+<div id="mais-sheet" onclick="fecharMais()">
+  <div class="mais-folha" onclick="event.stopPropagation()">
+    <div class="mais-titulo">Mais opções</div>
+    <div class="mais-grade">
+      <button class="mais-item" onclick="irParaPaginaMais('cadastro')"><i class="fas fa-plus"></i>Cadastrar</button>
+      <button class="mais-item" onclick="irParaPaginaMais('flashcards')"><i class="fas fa-bolt"></i>Flashcards</button>
+      <button class="mais-item" onclick="irParaPaginaMais('mapas')"><i class="fas fa-image"></i>Mapas</button>
+      <button class="mais-item" onclick="irParaPaginaMais('edital')"><i class="fas fa-book-open"></i>Edital</button>
+      <button class="mais-item" onclick="irParaPaginaMais('redacao')"><i class="fas fa-feather-alt"></i>Redação</button>
+      <button class="mais-item" onclick="irParaPaginaMais('concurso')"><i class="fas fa-graduation-cap"></i>Concurso</button>
+      <button class="mais-item" onclick="irParaPaginaMais('config')"><i class="fas fa-cog"></i>Config</button>
+      <button class="mais-item sair" onclick="sairPeloMais()"><i class="fas fa-sign-out-alt"></i>Sair</button>
+    </div>
+  </div>
+</div>
 
 <main>
 
@@ -1625,6 +1718,11 @@ for each row execute function restringir_cadastro_email();</pre>
     <div id="concurso-conteudo"></div>
   </div>
 
+  <!-- MINHA ROTINA -->
+  <div class="page" id="page-rotina">
+    <div id="rotina-conteudo"></div>
+  </div>
+
   <!-- CONFIG -->
   <div class="page" id="page-config">
     <!-- BLOQUEIOS — tudo o que está oculto, com os números exatos -->
@@ -1842,6 +1940,30 @@ for each row execute function restringir_cadastro_email();</pre>
     <div style="display:flex;gap:10px">
       <button class="btn btn-primary" onclick="confirmarEdicaoNome()"><i class="fas fa-save"></i> Salvar</button>
       <button class="btn btn-ghost" onclick="document.getElementById('modal-editar-nome').classList.remove('open')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL BLOCO DA ROTINA -->
+<div class="modal-overlay" id="modal-rotina-bloco">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-title" id="rotina-bloco-modal-titulo">Novo bloco</div>
+    <div class="form-group">
+      <label>Tipo</label>
+      <select id="rotina-bloco-tipo"></select>
+    </div>
+    <div class="form-group">
+      <label>Descrição</label>
+      <input type="text" id="rotina-bloco-titulo" maxlength="80" placeholder="Ex.: Língua Portuguesa">
+    </div>
+    <div style="display:flex;gap:10px">
+      <div class="form-group" style="flex:1"><label>Início</label><input type="time" id="rotina-bloco-ini" onchange="rotinaAtualizarInfoModal()"></div>
+      <div class="form-group" style="flex:1"><label>Fim</label><input type="time" id="rotina-bloco-fim" onchange="rotinaAtualizarInfoModal()"></div>
+    </div>
+    <div id="rotina-bloco-info" style="font-size:0.8rem;color:var(--text2);margin-bottom:14px;min-height:1.2em"></div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-primary" onclick="rotinaSalvarBloco()"><i class="fas fa-save"></i> Salvar</button>
+      <button class="btn btn-ghost" onclick="rotinaFecharModalBloco()">Cancelar</button>
     </div>
   </div>
 </div>
@@ -2905,7 +3027,7 @@ function esconderLoading() {
 }
 
 // ===== NAVEGAÇÃO =====
-const PAGES = ['dashboard','cadastro','questoes','simulado','flashcards','mapas','edital','redacao','concurso','config']
+const PAGES = ['dashboard','cadastro','questoes','simulado','flashcards','mapas','edital','redacao','concurso','rotina','config']
 function goPage(id) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'))
   document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'))
@@ -2915,6 +3037,7 @@ function goPage(id) {
   // No celular o menu rola na horizontal — garante que a aba escolhida
   // fique visível na tela, mesmo que esteja fora da área visível agora
   abaAtiva.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
+  atualizarBottomNav(id)
   atualizarSinoConcurso()
   if (id === 'dashboard') renderDashboard()
   if (id === 'questoes') renderQuestoes()
@@ -2923,6 +3046,7 @@ function goPage(id) {
   if (id === 'edital') renderEdital()
   if (id === 'redacao') renderRedacao()
   if (id === 'concurso') renderConcurso()
+  if (id === 'rotina') renderRotina()
   if (id === 'cadastro' || id === 'simulado' || id === 'mapas' || id === 'edital') popularSelects()
   if (id === 'cadastro') setTimeout(() => renderTemasTags('tema-questao', 'temas-tags'), 100)
 }
@@ -6811,12 +6935,18 @@ async function salvarTemasBloqueados() {
 }
 
 async function carregarConfiguracoesSupabase() {
+  rotinaCfg = null
+  rotinaCfgOk = false
   try {
     const configs = await supa.get(TABELA_CONFIG)
+    rotinaCfgOk = true
     if (!configs || !configs.length) return
     configs.forEach(c => {
       if (c.chave && c.valor) {
         localStorage.setItem(c.chave, c.valor)
+        if (c.chave === ROTINA_CHAVE) {
+          try { rotinaCfg = rotinaNormalizar(JSON.parse(c.valor)) } catch(e) { rotinaCfg = null }
+        }
       }
     })
   } catch(e) {
@@ -8308,6 +8438,474 @@ async function carregarDados() {
   popularSelects()
   renderDashboard()
 }
+
+// ===== MINHA ROTINA (escala semanal: sono, estudo, pausas, lazer, trabalho e folgas) =====
+// Tudo fica salvo como um único JSON na tabela "Configurações" (chave "rotina_config"),
+// então NÃO precisa de SQL novo e funciona em qualquer Supabase já configurado.
+const ROTINA_CHAVE = 'rotina_config'
+const ROTINA_TIPOS = {
+  sono:         { rotulo: 'Sono',         cor: '#8b5cf6', icone: 'fa-moon' },
+  estudo:       { rotulo: 'Estudo',       cor: '#4f8ef7', icone: 'fa-book-open' },
+  trabalho:     { rotulo: 'Trabalho',     cor: '#f59e0b', icone: 'fa-briefcase' },
+  pausa:        { rotulo: 'Pausa',        cor: '#14b8a6', icone: 'fa-mug-hot' },
+  lazer:        { rotulo: 'Lazer',        cor: '#ec4899', icone: 'fa-gamepad' },
+  deslocamento: { rotulo: 'Deslocamento', cor: '#94a3b8', icone: 'fa-car' },
+  pessoal:      { rotulo: 'Pessoal',      cor: '#22c55e', icone: 'fa-home' }
+}
+const ROTINA_DIAS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado']
+const ROTINA_DIAS_CURTO = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']
+const ROTINA_MODELOS = { trabalho: 'Dia de trabalho', folga: 'Dia de folga' }
+
+let rotinaCfg = null          // configuração carregada do Supabase (null = ainda não carregou / usar padrão)
+let rotinaCfgOk = false       // true só quando a leitura do Supabase deu certo (evita sobrescrever por engano)
+let rotinaModeloSel = 'trabalho'
+let rotinaEditandoId = null
+let rotinaFilaSalvar = Promise.resolve()
+
+// Rotina inicial (a que você descreveu). Tudo pode ser editado na tela.
+function rotinaPadrao() {
+  const b = (id, ini, fim, tipo, titulo) => ({ id, ini, fim, tipo, titulo })
+  return {
+    versao: 1,
+    metaSono: { deitar: '23:00', acordar: '06:00' },
+    // Domingo a sexta = trabalho, sábado = folga (escala atual 6x1). Dá para mudar em "Minha semana".
+    semana: ['trabalho', 'trabalho', 'trabalho', 'trabalho', 'trabalho', 'trabalho', 'folga'],
+    modelos: {
+      trabalho: [
+        b('t01', '00:00', '06:00', 'sono', 'Sono'),
+        b('t02', '06:00', '07:00', 'pessoal', 'Higiene, preparação e café da manhã'),
+        b('t03', '07:00', '07:10', 'deslocamento', 'Levar minha namorada ao trabalho'),
+        b('t04', '07:10', '11:00', 'estudo', 'Período principal de estudos'),
+        b('t05', '11:00', '13:00', 'pessoal', 'Buscar minha namorada, preparar almoço e almoçar'),
+        b('t06', '13:00', '13:20', 'lazer', 'Descanso e celular'),
+        b('t07', '13:20', '15:00', 'estudo', 'Segundo período de estudos'),
+        b('t08', '15:00', '15:30', 'pessoal', 'Banho, higiene e preparação para o trabalho'),
+        b('t09', '15:30', '16:00', 'deslocamento', 'Ida até o trabalho'),
+        b('t10', '16:00', '22:00', 'trabalho', 'Trabalho na provedora de internet'),
+        b('t11', '22:00', '22:30', 'deslocamento', 'Retorno para casa'),
+        b('t12', '22:30', '23:00', 'pessoal', 'Jantar e higiene'),
+        b('t13', '23:00', '00:00', 'lazer', 'Tempo pessoal e preparação para dormir')
+      ],
+      // Sugestão inicial para a folga — ajuste do seu jeito.
+      folga: [
+        b('f01', '00:00', '06:00', 'sono', 'Sono'),
+        b('f02', '06:00', '07:00', 'pessoal', 'Higiene, preparação e café da manhã'),
+        b('f03', '07:00', '07:10', 'deslocamento', 'Levar minha namorada ao trabalho'),
+        b('f04', '07:10', '11:00', 'estudo', 'Estudo (opcional na folga)'),
+        b('f05', '11:00', '13:00', 'pessoal', 'Almoço e casa'),
+        b('f06', '13:00', '22:30', 'lazer', 'Descanso e tempo com a namorada'),
+        b('f07', '22:30', '23:00', 'pessoal', 'Jantar e higiene'),
+        b('f08', '23:00', '00:00', 'lazer', 'Tempo pessoal e preparação para dormir')
+      ]
+    }
+  }
+}
+
+// Garante que o que veio do banco tem o formato certo (se algo vier estranho, usa o padrão)
+function rotinaNormalizar(c) {
+  const pad = rotinaPadrao()
+  if (!c || typeof c !== 'object') return pad
+  const okBloco = b => b && typeof b.id === 'string' && ROTINA_TIPOS[b.tipo] &&
+    rotinaParaMin(b.ini) !== null && rotinaParaMin(b.fim) !== null
+  const modelos = {}
+  ;['trabalho', 'folga'].forEach(k => {
+    const lista = c.modelos && c.modelos[k]
+    modelos[k] = Array.isArray(lista)
+      ? lista.filter(okBloco).map(b => ({ id: b.id, ini: b.ini, fim: b.fim, tipo: b.tipo, titulo: String(b.titulo || '') }))
+      : pad.modelos[k]
+  })
+  const semana = Array.isArray(c.semana) && c.semana.length === 7
+    ? c.semana.map(x => x === 'folga' ? 'folga' : 'trabalho') : pad.semana
+  const ms = c.metaSono && rotinaParaMin(c.metaSono.deitar) !== null && rotinaParaMin(c.metaSono.acordar) !== null
+    ? { deitar: c.metaSono.deitar, acordar: c.metaSono.acordar } : pad.metaSono
+  return { versao: 1, metaSono: ms, semana, modelos }
+}
+
+function getRotina() {
+  if (!rotinaCfg) rotinaCfg = rotinaPadrao()
+  return rotinaCfg
+}
+
+// ----- Horas e minutos (tudo em minutos; blocos podem atravessar a meia-noite) -----
+function rotinaParaMin(hhmm) {
+  const m = /^(\d{1,2}):(\d{2})/.exec(String(hhmm || ''))
+  if (!m) return null
+  const h = Number(m[1]), mi = Number(m[2])
+  if (h > 23 || mi > 59) return null
+  return h * 60 + mi
+}
+function rotinaDur(ini, fim) {
+  const a = rotinaParaMin(ini), b = rotinaParaMin(fim)
+  if (a === null || b === null) return 0
+  return (b - a + 1440) % 1440   // 23:00 → 06:00 = 7h; início = fim = 0 (inválido)
+}
+function rotinaHora(min) {
+  if (min === 1440) return '24:00'
+  const x = ((min % 1440) + 1440) % 1440
+  return String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0')
+}
+function rotinaFmt(min) {
+  min = Math.round(min)
+  if (min <= 0) return '0h'
+  const h = Math.floor(min / 60), m = min % 60
+  if (!h) return m + 'min'
+  return m ? `${h}h${String(m).padStart(2, '0')}` : `${h}h`
+}
+
+// Dia da semana de HOJE no fuso de Brasília (0 = domingo ... 6 = sábado)
+function rotinaDiaSemanaHoje() {
+  const s = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short' }).format(new Date())
+  return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(s)
+}
+
+// Trechos contínuos de 1 dia (1440 min) que obedecem a uma condição
+function rotinaIntervalos(ocup, cond) {
+  const runs = []
+  let ini = null
+  for (let m = 0; m <= 1440; m++) {
+    const ok = m < 1440 && cond(ocup[m])
+    if (ok && ini === null) ini = m
+    if (!ok && ini !== null) { runs.push([ini, m]); ini = null }
+  }
+  // trecho que "dá a volta" na meia-noite (ex.: 22:00 → 06:00) vira um só
+  if (runs.length > 1 && runs[0][0] === 0 && runs[runs.length - 1][1] === 1440) {
+    const ult = runs.pop()
+    runs[0] = [ult[0], runs[0][1]]
+  }
+  return runs
+}
+function rotinaDuracaoIntervalo(r) { return r[1] >= r[0] ? r[1] - r[0] : 1440 - r[0] + r[1] }
+
+// Analisa um dia (lista de blocos): totais por tipo, horário sem destino e sobreposições
+function rotinaAnalisar(blocos) {
+  const ocup = new Array(1440).fill(0)
+  const porTipo = {}
+  Object.keys(ROTINA_TIPOS).forEach(t => { porTipo[t] = 0 })
+  const fatias = []
+  blocos.forEach(b => {
+    const ini = rotinaParaMin(b.ini), dur = rotinaDur(b.ini, b.fim)
+    if (ini === null || !dur) return
+    porTipo[b.tipo] += dur
+    for (let k = 0; k < dur; k++) ocup[(ini + k) % 1440]++
+    if (ini + dur <= 1440) fatias.push({ ini, fim: ini + dur, b })
+    else { fatias.push({ ini, fim: 1440, b }); fatias.push({ ini: 0, fim: ini + dur - 1440, b }) }
+  })
+  const lacunas = rotinaIntervalos(ocup, v => v === 0)
+  const sobrepostos = rotinaIntervalos(ocup, v => v > 1)
+  const livre = lacunas.reduce((s, r) => s + rotinaDuracaoIntervalo(r), 0)
+  return { porTipo, fatias, lacunas, sobrepostos, livre }
+}
+
+// ----- Salvar (fila: nunca grava duas vezes ao mesmo tempo, evita linha duplicada) -----
+function rotinaSalvar() {
+  rotinaFilaSalvar = rotinaFilaSalvar.then(rotinaSalvarAgora, rotinaSalvarAgora)
+  return rotinaFilaSalvar
+}
+async function rotinaSalvarAgora() {
+  const valor = JSON.stringify(getRotina())
+  try {
+    const url = `${SUPA_URL}/rest/v1/${encodeURIComponent(TABELA_CONFIG)}?chave=eq.${ROTINA_CHAVE}`
+    const r = await fetchComRenovacao(url, { headers: getHeaders() })
+    if (!r.ok) throw new Error('leitura ' + r.status)
+    const existentes = await r.json()
+    let ok
+    if (existentes && existentes.length) {
+      const r2 = await fetchComRenovacao(url, {
+        method: 'PATCH', headers: getHeaders({ Prefer: 'return=representation' }), body: JSON.stringify({ valor })
+      })
+      ok = r2.ok
+    } else {
+      ok = !!(await supa.insert(TABELA_CONFIG, { chave: ROTINA_CHAVE, valor }))
+    }
+    if (!ok) throw new Error('gravação')
+    return true
+  } catch (e) {
+    console.error('Erro ao salvar rotina:', e)
+    notif('Não consegui salvar a rotina. Confira a conexão e tente de novo.', 'error')
+    return false
+  }
+}
+
+async function rotinaRecarregar() {
+  await carregarConfiguracoesSupabase()
+  renderRotina()
+}
+
+// ----- Tela -----
+function renderRotina() {
+  const el = document.getElementById('rotina-conteudo')
+  if (!el) return
+
+  if (!rotinaCfgOk) {
+    el.innerHTML = `
+      <div class="card">
+        <div class="card-title"><span class="card-title-icon" style="background:rgba(245,158,11,0.15);color:var(--yellow)"><i class="fas fa-triangle-exclamation"></i></span>Minha Rotina</div>
+        <p style="font-size:0.88rem;color:var(--text2);margin-bottom:14px">Não consegui carregar a sua rotina salva. Para não sobrescrever nada por engano, a edição fica bloqueada até a leitura funcionar.</p>
+        <button class="btn btn-primary" onclick="rotinaRecarregar()"><i class="fas fa-rotate"></i> Tentar de novo</button>
+      </div>`
+    return
+  }
+
+  const cfg = getRotina()
+  const an = { trabalho: rotinaAnalisar(cfg.modelos.trabalho), folga: rotinaAnalisar(cfg.modelos.folga) }
+  const hojeIdx = rotinaDiaSemanaHoje()
+  const tipoHoje = cfg.semana[hojeIdx] || 'trabalho'
+  const aHoje = an[tipoHoje]
+
+  // Totais da semana
+  let estudoMeta = 0, estudoOpc = 0, sonoTotal = 0
+  cfg.semana.forEach(m => {
+    if (m === 'folga') estudoOpc += an.folga.porTipo.estudo
+    else estudoMeta += an.trabalho.porTipo.estudo
+    sonoTotal += an[m].porTipo.sono
+  })
+  const sonoMedia = sonoTotal / 7
+  const metaSonoMin = rotinaDur(cfg.metaSono.deitar, cfg.metaSono.acordar)
+  const sonoOk = metaSonoMin > 0 && sonoMedia >= metaSonoMin
+  const difSono = Math.max(0, metaSonoMin - sonoMedia)
+
+  const stat = (icone, cor, valor, rotulo, sub) => `
+    <div class="stat-box" style="padding:14px 10px">
+      <div class="stat-icon" style="background:${cor}22;color:${cor}"><i class="fas ${icone}"></i></div>
+      <div class="stat-num" style="color:${cor};font-size:1.6rem">${valor}</div>
+      <div class="stat-label">${rotulo}</div>
+      <div style="font-size:0.7rem;color:var(--text2);margin-top:2px">${sub}</div>
+    </div>`
+
+  const cards = `
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      ${stat('fa-book-open', '#4f8ef7', rotinaFmt(aHoje.porTipo.estudo), 'Estudo hoje', tipoHoje === 'folga' ? 'Folga · opcional' : 'Dia de trabalho')}
+      ${stat('fa-calendar-week', '#4f8ef7', rotinaFmt(estudoMeta), 'Estudo na semana', estudoOpc > 0 ? `+ ${rotinaFmt(estudoOpc)} opcionais` : 'nos dias de trabalho')}
+      ${stat('fa-moon', sonoOk ? '#22c55e' : '#f59e0b', rotinaFmt(sonoMedia), 'Sono por noite', sonoOk ? 'meta atingida ✅' : `meta ${rotinaFmt(metaSonoMin)}`)}
+      ${stat('fa-hourglass-half', aHoje.livre > 0 ? '#f59e0b' : '#22c55e', rotinaFmt(aHoje.livre), 'Sem destino hoje', aHoje.livre > 0 ? 'horas não planejadas' : 'dia todo planejado')}
+    </div>`
+
+  // ----- Card "Meu dia" -----
+  const sel = rotinaModeloSel
+  const a = an[sel]
+  const chips = Object.keys(ROTINA_MODELOS).map(k =>
+    `<button class="rot-chip ${k === sel ? 'on' : ''}" onclick="rotinaSelecionarModelo('${k}')">${ROTINA_MODELOS[k]}</button>`).join('')
+
+  const fatiasHtml = a.fatias.map(f => {
+    const t = ROTINA_TIPOS[f.b.tipo]
+    const tip = `${f.b.titulo || t.rotulo} (${f.b.ini}–${f.b.fim})`
+    return `<div class="rot-fatia" title="${escHtml(tip)}" style="left:${(f.ini / 1440 * 100).toFixed(3)}%;width:${((f.fim - f.ini) / 1440 * 100).toFixed(3)}%;background:${t.cor}"></div>`
+  }).join('')
+  const eixo = [0, 6, 12, 18, 24].map(h =>
+    `<span style="left:${h / 24 * 100}%;${h === 0 ? 'transform:none' : h === 24 ? 'transform:translateX(-100%)' : ''}">${h}h</span>`).join('')
+
+  const pills = Object.keys(ROTINA_TIPOS).filter(t => a.porTipo[t] > 0).map(t => {
+    const x = ROTINA_TIPOS[t]
+    return `<span class="rot-pill"><i class="fas ${x.icone}" style="color:${x.cor}"></i>${x.rotulo} <strong>${rotinaFmt(a.porTipo[t])}</strong></span>`
+  }).join('')
+
+  const fmtRuns = runs => runs.map(r => `${rotinaHora(r[0])}–${rotinaHora(r[1])} (${rotinaFmt(rotinaDuracaoIntervalo(r))})`).join(' · ')
+  const avisos =
+    (a.sobrepostos.length ? `<div class="rot-aviso erro"><i class="fas fa-triangle-exclamation"></i><div><strong>Horários sobrepostos:</strong> ${fmtRuns(a.sobrepostos)}. Ajuste os blocos para o dia não ficar contado em dobro.</div></div>` : '') +
+    (a.lacunas.length ? `<div class="rot-aviso"><i class="fas fa-circle-info"></i><div><strong>Sem destino:</strong> ${fmtRuns(a.lacunas)}.</div></div>` : '') +
+    (sel === 'folga' ? `<div class="rot-aviso info"><i class="fas fa-umbrella-beach"></i><div>Em dias de folga o estudo é <strong>opcional</strong>: não conta como meta nem como falta.</div></div>` : '')
+
+  const blocos = cfg.modelos[sel].slice().sort((x, y) => rotinaParaMin(x.ini) - rotinaParaMin(y.ini))
+  const listaBlocos = blocos.length ? blocos.map(b => {
+    const t = ROTINA_TIPOS[b.tipo]
+    return `
+      <div class="rot-bloco" style="border-left:4px solid ${t.cor}">
+        <div class="rot-bloco-hora">${escHtml(b.ini)}–${escHtml(b.fim)}</div>
+        <div class="rot-bloco-corpo">
+          <div class="rot-bloco-titulo">${escHtml(b.titulo || t.rotulo)}</div>
+          <div class="rot-bloco-sub"><i class="fas ${t.icone}" style="color:${t.cor}"></i> ${t.rotulo} · ${rotinaFmt(rotinaDur(b.ini, b.fim))}</div>
+        </div>
+        <button onclick="rotinaEditarBloco('${escAttr(b.id)}')" title="Editar" aria-label="Editar"><i class="fas fa-pen"></i></button>
+        <button onclick="rotinaExcluirBloco('${escAttr(b.id)}')" title="Excluir" aria-label="Excluir"><i class="fas fa-trash"></i></button>
+      </div>`
+  }).join('') : `<p style="font-size:0.85rem;color:var(--text2);margin-bottom:10px">Nenhum bloco ainda. Toque em “Adicionar bloco”.</p>`
+
+  const cardDia = `
+    <div class="card">
+      <div class="card-title"><span class="card-title-icon" style="background:rgba(79,142,247,0.15);color:var(--accent)"><i class="fas fa-clock"></i></span>Meu dia</div>
+      <div class="rot-chips">${chips}</div>
+      <div class="rot-barra">${fatiasHtml}</div>
+      <div class="rot-eixo">${eixo}</div>
+      <div class="rot-resumo">${pills}</div>
+      ${avisos}
+      ${listaBlocos}
+      <button class="btn btn-primary btn-full" style="margin-top:6px" onclick="rotinaAbrirNovoBloco()"><i class="fas fa-plus"></i> Adicionar bloco</button>
+    </div>`
+
+  // ----- Card "Minha semana" -----
+  const linhasSemana = cfg.semana.map((m, i) => {
+    const x = an[m]
+    return `
+      <div class="rot-dia ${i === hojeIdx ? 'hoje' : ''}">
+        <div class="rot-dia-nome">${ROTINA_DIAS_CURTO[i]}${i === hojeIdx ? '<span class="rot-hoje">hoje</span>' : ''}</div>
+        <div class="rot-tog">
+          <button class="${m === 'trabalho' ? 'on' : ''}" onclick="rotinaDefinirDia(${i}, 'trabalho')">Trabalho</button>
+          <button class="${m === 'folga' ? 'on folga' : ''}" onclick="rotinaDefinirDia(${i}, 'folga')">Folga</button>
+        </div>
+        <div class="rot-dia-nums">
+          <span style="color:#4f8ef7"><i class="fas fa-book-open"></i> ${rotinaFmt(x.porTipo.estudo)}${m === 'folga' ? ' (opc.)' : ''}</span>
+          <span style="color:#f59e0b"><i class="fas fa-briefcase"></i> ${rotinaFmt(x.porTipo.trabalho)}</span>
+        </div>
+      </div>`
+  }).join('')
+  const cardSemana = `
+    <div class="card">
+      <div class="card-title"><span class="card-title-icon" style="background:rgba(34,197,94,0.15);color:var(--green)"><i class="fas fa-calendar-week"></i></span>Minha semana</div>
+      <p style="font-size:0.82rem;color:var(--text2);margin-bottom:12px">Escolha, para cada dia, se ele segue o modelo de <strong>trabalho</strong> ou de <strong>folga</strong>. É daqui que sai quanto você tem para estudar na semana.</p>
+      ${linhasSemana}
+    </div>`
+
+  // ----- Card "Meta de sono" -----
+  const sonoTrab = an.trabalho.porTipo.sono, sonoFolga = an.folga.porTipo.sono
+  const cardSono = `
+    <div class="card">
+      <div class="card-title"><span class="card-title-icon" style="background:rgba(139,92,246,0.15);color:#8b5cf6"><i class="fas fa-moon"></i></span>Meta de sono</div>
+      <div style="display:flex;gap:10px">
+        <div class="form-group" style="flex:1"><label>Dormir às</label><input type="time" id="rotina-sono-deitar" value="${escHtml(cfg.metaSono.deitar)}" onchange="rotinaSalvarMetaSono()"></div>
+        <div class="form-group" style="flex:1"><label>Acordar às</label><input type="time" id="rotina-sono-acordar" value="${escHtml(cfg.metaSono.acordar)}" onchange="rotinaSalvarMetaSono()"></div>
+      </div>
+      <div class="rot-aviso ${sonoOk ? 'ok' : ''}" style="margin-bottom:8px"><i class="fas ${sonoOk ? 'fa-circle-check' : 'fa-bed'}"></i>
+        <div>Meta: <strong>${rotinaFmt(metaSonoMin)}</strong> por noite. Sua rotina atual: <strong>${rotinaFmt(sonoMedia)}</strong> em média${sonoOk ? ' — meta atingida! ✅' : ` — faltam <strong>${rotinaFmt(difSono)}</strong> por noite.`}</div>
+      </div>
+      <div style="font-size:0.78rem;color:var(--text2)">Dia de trabalho: ${rotinaFmt(sonoTrab)} · Dia de folga: ${rotinaFmt(sonoFolga)}. Para mudar, edite o bloco de <strong>Sono</strong> em “Meu dia”.</div>
+    </div>`
+
+  const rodape = `
+    <div style="text-align:center;margin:4px 0 8px">
+      <button class="btn btn-ghost btn-sm" onclick="rotinaRestaurarPadrao()"><i class="fas fa-rotate-left"></i> Restaurar rotina inicial</button>
+    </div>`
+
+  el.innerHTML = `
+    <div class="dash-hero">
+      <div class="dash-hero-eyebrow">Minha Rotina</div>
+      <div class="dash-hero-titulo">Sua escala do dia a dia</div>
+      <div class="dash-hero-sub">Monte sua rotina e veja quanto tempo sobra para estudar.</div>
+    </div>
+    ${cards}${cardDia}${cardSemana}${cardSono}${rodape}`
+}
+
+function rotinaSelecionarModelo(m) {
+  rotinaModeloSel = m
+  renderRotina()
+}
+
+async function rotinaDefinirDia(i, modelo) {
+  const cfg = getRotina()
+  if (cfg.semana[i] === modelo) return
+  cfg.semana[i] = modelo
+  renderRotina()
+  if (await rotinaSalvar()) notif(`✅ ${ROTINA_DIAS[i]} agora é ${modelo === 'folga' ? 'folga' : 'dia de trabalho'}`)
+}
+
+async function rotinaSalvarMetaSono() {
+  const d = document.getElementById('rotina-sono-deitar').value
+  const a = document.getElementById('rotina-sono-acordar').value
+  if (rotinaParaMin(d) === null || rotinaParaMin(a) === null) { notif('Informe os dois horários!', 'error'); return }
+  if (d === a) { notif('Os horários de dormir e acordar não podem ser iguais!', 'error'); return }
+  getRotina().metaSono = { deitar: d, acordar: a }
+  renderRotina()
+  if (await rotinaSalvar()) notif('✅ Meta de sono salva!')
+}
+
+// ----- Blocos (adicionar / editar / excluir) -----
+function rotinaAtualizarInfoModal() {
+  const ini = document.getElementById('rotina-bloco-ini').value
+  const fim = document.getElementById('rotina-bloco-fim').value
+  const info = document.getElementById('rotina-bloco-info')
+  const dur = rotinaDur(ini, fim)
+  if (rotinaParaMin(ini) === null || rotinaParaMin(fim) === null) { info.textContent = ''; return }
+  if (!dur) { info.textContent = 'Início e fim não podem ser iguais.'; return }
+  info.textContent = `Duração: ${rotinaFmt(dur)}${rotinaParaMin(fim) < rotinaParaMin(ini) ? ' (atravessa a meia-noite)' : ''}`
+}
+
+function rotinaPrepararModal(titulo, b) {
+  document.getElementById('rotina-bloco-modal-titulo').textContent = titulo
+  document.getElementById('rotina-bloco-tipo').innerHTML = Object.keys(ROTINA_TIPOS)
+    .map(k => `<option value="${k}">${ROTINA_TIPOS[k].rotulo}</option>`).join('')
+  document.getElementById('rotina-bloco-tipo').value = b.tipo
+  document.getElementById('rotina-bloco-titulo').value = b.titulo || ''
+  document.getElementById('rotina-bloco-ini').value = b.ini || ''
+  document.getElementById('rotina-bloco-fim').value = b.fim || ''
+  rotinaAtualizarInfoModal()
+  document.getElementById('modal-rotina-bloco').classList.add('open')
+}
+
+function rotinaAbrirNovoBloco() {
+  rotinaEditandoId = null
+  // sugere começar onde o último bloco do dia termina
+  const lista = getRotina().modelos[rotinaModeloSel]
+  let ini = '', fim = ''
+  if (lista.length) {
+    const ult = lista.slice().sort((x, y) => rotinaParaMin(y.ini) - rotinaParaMin(x.ini))[0]
+    ini = ult.fim
+    fim = rotinaHora(rotinaParaMin(ini) + 60)
+  }
+  rotinaPrepararModal(`Novo bloco — ${ROTINA_MODELOS[rotinaModeloSel]}`, { tipo: 'estudo', titulo: '', ini, fim })
+}
+
+function rotinaEditarBloco(id) {
+  const b = getRotina().modelos[rotinaModeloSel].find(x => x.id === id)
+  if (!b) return
+  rotinaEditandoId = id
+  rotinaPrepararModal(`Editar bloco — ${ROTINA_MODELOS[rotinaModeloSel]}`, b)
+}
+
+function rotinaFecharModalBloco() {
+  document.getElementById('modal-rotina-bloco').classList.remove('open')
+  rotinaEditandoId = null
+}
+
+async function rotinaSalvarBloco() {
+  const tipo = document.getElementById('rotina-bloco-tipo').value
+  const titulo = document.getElementById('rotina-bloco-titulo').value.trim()
+  const ini = document.getElementById('rotina-bloco-ini').value
+  const fim = document.getElementById('rotina-bloco-fim').value
+  if (!ROTINA_TIPOS[tipo]) { notif('Escolha o tipo!', 'error'); return }
+  if (rotinaParaMin(ini) === null || rotinaParaMin(fim) === null) { notif('Informe o início e o fim!', 'error'); return }
+  if (ini === fim) { notif('Início e fim não podem ser iguais!', 'error'); return }
+
+  const lista = getRotina().modelos[rotinaModeloSel]
+  if (rotinaEditandoId) {
+    const b = lista.find(x => x.id === rotinaEditandoId)
+    if (b) { b.tipo = tipo; b.titulo = titulo; b.ini = ini; b.fim = fim }
+  } else {
+    lista.push({ id: 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), tipo, titulo, ini, fim })
+  }
+  rotinaFecharModalBloco()
+  renderRotina()
+  if (await rotinaSalvar()) notif('✅ Bloco salvo!')
+}
+
+async function rotinaExcluirBloco(id) {
+  const lista = getRotina().modelos[rotinaModeloSel]
+  const b = lista.find(x => x.id === id)
+  if (!b) return
+  if (!confirm(`Excluir o bloco "${b.titulo || ROTINA_TIPOS[b.tipo].rotulo}" (${b.ini}–${b.fim})?`)) return
+  getRotina().modelos[rotinaModeloSel] = lista.filter(x => x.id !== id)
+  renderRotina()
+  if (await rotinaSalvar()) notif('🗑️ Bloco excluído')
+}
+
+async function rotinaRestaurarPadrao() {
+  if (!confirm('Voltar toda a rotina (blocos, semana e meta de sono) para a configuração inicial?\nO que você editou será substituído.')) return
+  rotinaCfg = rotinaPadrao()
+  renderRotina()
+  if (await rotinaSalvar()) notif('✅ Rotina inicial restaurada')
+}
+
+// ===== NAVEGAÇÃO INFERIOR (celular) =====
+// No celular o menu de cima some e entra uma barra embaixo com 4 atalhos + "Mais".
+const BN_PRINCIPAIS = ['dashboard', 'questoes', 'simulado', 'rotina']
+function atualizarBottomNav(id) {
+  document.querySelectorAll('#bottom-nav button[data-page]').forEach(b => b.classList.toggle('active', b.dataset.page === id))
+  const mais = document.getElementById('bn-mais')
+  if (mais) mais.classList.toggle('active', !BN_PRINCIPAIS.includes(id))
+}
+function abrirMais() { document.getElementById('mais-sheet').classList.add('open') }
+function fecharMais() { document.getElementById('mais-sheet').classList.remove('open') }
+function irParaPaginaMais(id) { fecharMais(); goPage(id) }
+function sairPeloMais() { fecharMais(); fazerLogout() }
+
 
 // ===== INIT =====
 async function init() {
