@@ -534,6 +534,7 @@
   .rot-chip { background: var(--surface2); border: 1px solid var(--border); color: var(--text2); padding: 9px 16px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; cursor: pointer; min-height: 40px; transition: all 0.2s; }
   .rot-chip:hover { border-color: var(--accent); color: var(--text); }
   .rot-chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .rot-chip.on.folgaon { background: var(--green); border-color: var(--green); }
   .rot-barra { position: relative; height: 38px; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
   .rot-fatia { position: absolute; top: 0; bottom: 0; opacity: 0.92; border-right: 1px solid rgba(0,0,0,0.25); }
   .rot-eixo { position: relative; height: 16px; margin: 6px 0 14px; font-size: 0.68rem; color: var(--text2); }
@@ -564,6 +565,37 @@
   .rot-tog button.on { background: var(--accent); color: #fff; }
   .rot-tog button.on.folga { background: var(--green); }
   .rot-dia-nums { display: flex; gap: 14px; font-size: 0.8rem; font-weight: 600; margin-left: auto; }
+
+
+  /* ---- Histórico de Cadastro em destaque ---- */
+  .hist-destaque { border: 1.5px solid #a855f7; box-shadow: 0 0 0 4px rgba(168,85,247,0.10); }
+  .hist-seg { display: flex; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 3px; gap: 3px; margin-bottom: 14px; }
+  .hist-seg button { flex: 1; background: none; border: none; color: var(--text2); font-weight: 600; font-size: 0.85rem; padding: 10px 0; border-radius: 9px; cursor: pointer; min-height: 42px; font-family: inherit; }
+  .hist-seg button.on { background: #a855f7; color: #fff; }
+  .hist-total { font-size: 2.1rem; font-weight: 700; color: #a855f7; line-height: 1; }
+  .hist-caixas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+  .hist-caixa { background: var(--surface2); border-radius: 10px; padding: 10px 12px; }
+  .hist-cal-cab, .hist-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .hist-cal-cab { margin-bottom: 6px; }
+  .hist-cal-cab span { text-align: center; font-size: 0.68rem; color: var(--text2); }
+  .hist-cel { height: 52px; border-radius: 9px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; background: var(--surface2); color: var(--text2); }
+  .hist-cel .d { font-size: 0.62rem; opacity: 0.8; }
+  .hist-cel .n { font-size: 0.95rem; font-weight: 700; }
+  .hist-cel.l1 { background: #3a2a52; color: var(--text); }
+  .hist-cel.l2 { background: #6b3fa0; color: #fff; }
+  .hist-cel.l3 { background: #a855f7; color: #fff; }
+  .hist-cel.fut { background: transparent; color: #4a516a; }
+  .hist-cel.hoje { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .hist-leg { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+  #historico-semana-conteudo .hist-mes { display: block; }
+  @media (min-width: 769px) {
+    .hist-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+    .hist-2col .hist-dia-bloco { margin-top: 0 !important; padding-top: 0 !important; border-top: none !important; }
+    .hist-mes { display: grid !important; grid-template-columns: 1.2fr 1fr; gap: 18px 30px; align-items: start; }
+    .hist-mes .a { grid-column: 2; grid-row: 1; }
+    .hist-mes .b { grid-column: 1; grid-row: 1 / span 2; }
+    .hist-mes .c { grid-column: 2; grid-row: 2; margin-top: 0 !important; }
+  }
 
   #bottom-nav { display: none; }
   #mais-sheet { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 95; align-items: flex-end; }
@@ -1078,6 +1110,32 @@ for each row execute function restringir_cadastro_email();</pre>
       <div class="stat-box pct" style="border-color:var(--accent)"><div class="stat-icon"><i class="fas fa-bullseye"></i></div><div class="stat-num" id="stat-pct" style="color:var(--accent)">0%</div><div class="stat-label">Aproveit.</div></div>
     </div>
 
+    <!-- HISTÓRICO DE CADASTRO (em destaque, logo abaixo dos números) -->
+    <div class="card hist-destaque" id="card-historico">
+      <div class="card-title"><span class="card-title-icon" style="background:rgba(168,85,247,0.15);color:#a855f7"><i class="fas fa-calendar-week"></i></span>Histórico de Cadastro</div>
+
+      <div class="hist-seg" role="group" aria-label="Período do histórico">
+        <button type="button" id="hist-modo-semana" class="on" onclick="setHistoricoModo('semana')">7 dias</button>
+        <button type="button" id="hist-modo-mes" onclick="setHistoricoModo('mes')">Mês</button>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">
+        <button class="btn btn-ghost btn-sm" style="padding:6px 10px" onclick="navegarSemanaHistorico(-1)" aria-label="Período anterior"><i class="fas fa-chevron-left"></i></button>
+        <div style="text-align:center">
+          <div style="font-weight:700;font-size:0.9rem" id="historico-semana-label"></div>
+          <div style="font-size:0.72rem;color:var(--text2)" id="historico-semana-sub"></div>
+        </div>
+        <button class="btn btn-ghost btn-sm" style="padding:6px 10px" id="btn-historico-proxima" onclick="navegarSemanaHistorico(1)" aria-label="Próximo período"><i class="fas fa-chevron-right"></i></button>
+      </div>
+
+      <div id="historico-semana-conteudo"></div>
+
+      <div id="historico-tendencia-wrap" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
+        <div style="font-size:0.72rem;color:var(--text2);margin-bottom:8px">Últimos períodos de 7 dias <span style="opacity:0.7">(clique numa barra pra ver o detalhe)</span></div>
+        <div id="historico-tendencia" style="display:flex;align-items:flex-end;gap:6px;height:70px"></div>
+      </div>
+    </div>
+
     <!-- VISÃO GERAL — GRÁFICO DONUT -->
     <div class="card">
       <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
@@ -1114,27 +1172,6 @@ for each row execute function restringir_cadastro_email();</pre>
       <div class="card-title"><span class="card-title-icon" style="background:rgba(79,142,247,0.15);color:var(--accent)"><i class="fas fa-chart-column"></i></span>Aproveitamento por Matéria</div>
       <div style="position:relative;width:100%;height:260px" id="chart-barras-wrapper">
         <canvas id="chart-barras" role="img" aria-label="Gráfico de barras comparando percentual de aproveitamento entre matérias"></canvas>
-      </div>
-    </div>
-
-    <!-- HISTÓRICO DE CADASTRO -->
-    <div class="card">
-      <div class="card-title"><span class="card-title-icon" style="background:rgba(168,85,247,0.15);color:#a855f7"><i class="fas fa-calendar-week"></i></span>Histórico de Cadastro</div>
-
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">
-        <button class="btn btn-ghost btn-sm" style="padding:6px 10px" onclick="navegarSemanaHistorico(-1)"><i class="fas fa-chevron-left"></i></button>
-        <div style="text-align:center">
-          <div style="font-weight:700;font-size:0.9rem" id="historico-semana-label"></div>
-          <div style="font-size:0.72rem;color:var(--text2)" id="historico-semana-sub"></div>
-        </div>
-        <button class="btn btn-ghost btn-sm" style="padding:6px 10px" id="btn-historico-proxima" onclick="navegarSemanaHistorico(1)"><i class="fas fa-chevron-right"></i></button>
-      </div>
-
-      <div id="historico-semana-conteudo"></div>
-
-      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
-        <div style="font-size:0.72rem;color:var(--text2);margin-bottom:8px">Últimos períodos de 7 dias <span style="opacity:0.7">(clique numa barra pra ver o detalhe)</span></div>
-        <div id="historico-tendencia" style="display:flex;align-items:flex-end;gap:6px;height:70px"></div>
       </div>
     </div>
 
@@ -3279,28 +3316,91 @@ function atualizarSinoConcurso() {
   }
 }
 
-// ===== HISTÓRICO DE CADASTRO (quantas questões nos últimos 7 dias, de quais
-// matérias, e dia a dia) =====
-// Não depende de nenhuma tabela/coluna nova — usa o "created_at" que as
-// Questões já têm desde que a coluna foi criada.
+// ===== HISTÓRICO DE CADASTRO (quantas questões foram cadastradas por dia, na semana e no mês) =====
+// Não depende de nenhuma tabela/coluna nova — usa o "created_at" que as Questões já têm.
+// Os dias são sempre contados no fuso de Brasília (America/Sao_Paulo), não importa o fuso do aparelho:
+// uma questão cadastrada às 22h30 de quinta continua sendo de quinta.
+let dashHistModo = 'semana' // 'semana' (7 dias) ou 'mes'
+let dashMesOffset = 0       // 0 = mês atual, -1 = mês anterior, etc. Nunca vai pro futuro.
+const HIST_MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
+
+// Dia (AAAA-MM-DD) de um instante, no fuso de Brasília
+function histDiaBR(valor) {
+  const d = valor instanceof Date ? valor : new Date(valor)
+  if (isNaN(d)) return null
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(d)
+}
+function histAddDias(iso, n) {
+  const [y, m, d] = iso.split('-').map(Number)
+  return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10)
+}
+function histDiaSemana(iso) { // 0 = domingo ... 6 = sábado
+  const [y, m, d] = iso.split('-').map(Number)
+  return new Date(Date.UTC(y, m - 1, d)).getUTCDay()
+}
+function histFmt(iso) { const p = iso.split('-'); return p[2] + '/' + p[1] }
+
+// Questões visíveis agrupadas por dia: { 'AAAA-MM-DD': [questões] }
+function histQuestoesPorDia() {
+  const mapa = {}
+  questoesVisiveis().forEach(q => {
+    if (!q.created_at) return
+    const k = histDiaBR(q.created_at)
+    if (!k) return
+    ;(mapa[k] = mapa[k] || []).push(q)
+  })
+  return mapa
+}
+
+// [['Matéria', qtd], ...] da maior pra menor
+function histPorMateria(lista) {
+  const por = {}
+  lista.forEach(q => {
+    const m = q.materia || 'Sem matéria'
+    por[m] = (por[m] || 0) + 1
+  })
+  return Object.entries(por).sort((a, b) => b[1] - a[1])
+}
+
+function histBarrasMaterias(ordenado) {
+  const max = ordenado[0][1]
+  return ordenado.map(([m, qtd]) => `
+    <div style="margin-bottom:9px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;gap:8px">
+        <span style="font-size:0.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(m)}</span>
+        <span style="font-size:0.75rem;color:var(--text2);font-weight:700;white-space:nowrap">${qtd}</span>
+      </div>
+      <div style="background:var(--bg);border-radius:5px;height:6px;overflow:hidden">
+        <div style="background:#a855f7;height:6px;border-radius:5px;width:${Math.round((qtd / max) * 100)}%"></div>
+      </div>
+    </div>`).join('')
+}
 
 // Janela de 7 dias corridos terminando "hoje" (contando o dia de hoje), com
 // navegação por blocos de 7 dias pra trás. offset 0 = hoje-6 até hoje;
 // offset -1 = os 7 dias imediatamente anteriores a esse bloco; etc.
+// Devolve datas como texto AAAA-MM-DD (fuso de Brasília).
 function janelaHistorico(offset) {
-  const hoje = new Date()
-  hoje.setHours(0, 0, 0, 0)
-  const fim = new Date(hoje)
-  fim.setDate(fim.getDate() + offset * 7)
-  const inicio = new Date(fim)
-  inicio.setDate(inicio.getDate() - 6)
-  return { inicio, fim }
+  const hoje = histDiaBR(new Date())
+  const fim = histAddDias(hoje, offset * 7)
+  return { inicio: histAddDias(fim, -6), fim }
+}
+
+function setHistoricoModo(modo) {
+  dashHistModo = modo === 'mes' ? 'mes' : 'semana'
+  renderHistoricoCadastro()
 }
 
 function navegarSemanaHistorico(delta) {
-  const novoOffset = dashSemanaOffset + delta
-  if (novoOffset > 0) return // não deixa navegar pro futuro
-  dashSemanaOffset = novoOffset
+  if (dashHistModo === 'mes') {
+    const novo = dashMesOffset + delta
+    if (novo > 0) return // não deixa navegar pro futuro
+    dashMesOffset = novo
+  } else {
+    const novoOffset = dashSemanaOffset + delta
+    if (novoOffset > 0) return // não deixa navegar pro futuro
+    dashSemanaOffset = novoOffset
+  }
   renderHistoricoCadastro()
 }
 
@@ -3311,111 +3411,160 @@ function renderHistoricoCadastro() {
   const btnProxima = document.getElementById('btn-historico-proxima')
   if (!labelEl || !conteudoEl) return
 
-  if (btnProxima) btnProxima.disabled = dashSemanaOffset >= 0
+  const emMes = dashHistModo === 'mes'
+  const bSemana = document.getElementById('hist-modo-semana')
+  const bMes = document.getElementById('hist-modo-mes')
+  if (bSemana) bSemana.classList.toggle('on', !emMes)
+  if (bMes) bMes.classList.toggle('on', emMes)
+  const tendWrap = document.getElementById('historico-tendencia-wrap')
+  if (tendWrap) tendWrap.style.display = emMes ? 'none' : ''
+  if (btnProxima) btnProxima.disabled = (emMes ? dashMesOffset : dashSemanaOffset) >= 0
 
+  const porDia = histQuestoesPorDia()
+  if (emMes) renderHistoricoMes(labelEl, subEl, conteudoEl, porDia)
+  else renderHistoricoSemana(labelEl, subEl, conteudoEl, porDia)
+}
+
+function renderHistoricoSemana(labelEl, subEl, conteudoEl, porDia) {
   const { inicio, fim } = janelaHistorico(dashSemanaOffset)
-  const fimCompleto = new Date(fim)
-  fimCompleto.setHours(23, 59, 59, 999)
+  const hoje = histDiaBR(new Date())
 
-  const fmt = d => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })
-  labelEl.textContent = dashSemanaOffset === 0 ? 'Últimos 7 dias' : dashSemanaOffset === -1 ? '7 dias anteriores' : `${fmt(inicio)} a ${fmt(fim)}`
-  subEl.textContent = `${fmt(inicio)} a ${fmt(fim)}`
+  labelEl.textContent = dashSemanaOffset === 0 ? 'Últimos 7 dias' : dashSemanaOffset === -1 ? '7 dias anteriores' : `${histFmt(inicio)} a ${histFmt(fim)}`
+  subEl.textContent = `${histFmt(inicio)} a ${histFmt(fim)}`
 
-  const questoesJanela = questoesVisiveis().filter(q => {
-    if (!q.created_at) return false
-    const d = new Date(q.created_at)
-    return d >= inicio && d <= fimCompleto
-  })
+  const dias = []
+  const questoesJanela = []
+  for (let i = 0; i < 7; i++) {
+    const iso = histAddDias(inicio, i)
+    const lista = porDia[iso] || []
+    questoesJanela.push(...lista)
+    dias.push({ iso, lista })
+  }
 
   // Resumo do período inteiro, por matéria
   let resumoHtml
   if (!questoesJanela.length) {
     resumoHtml = `<div style="text-align:center;color:var(--text2);font-size:0.85rem;padding:14px 0">Nenhuma questão cadastrada nesse período.</div>`
   } else {
-    const porMateria = {}
-    questoesJanela.forEach(q => {
-      const m = q.materia || 'Sem matéria'
-      porMateria[m] = (porMateria[m] || 0) + 1
-    })
-    const ordenado = Object.entries(porMateria).sort((a, b) => b[1] - a[1])
-    const max = ordenado[0][1]
-
+    const ordenado = histPorMateria(questoesJanela)
     resumoHtml = `
-      <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:14px">
-        <span style="font-size:1.7rem;font-weight:700;color:var(--accent)">${questoesJanela.length}</span>
+      <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+        <span class="hist-total">${questoesJanela.length}</span>
         <span style="font-size:0.78rem;color:var(--text2)">${questoesJanela.length === 1 ? 'questão cadastrada' : 'questões cadastradas'} · ${ordenado.length} ${ordenado.length === 1 ? 'matéria' : 'matérias'} diferentes</span>
       </div>
-      ${ordenado.map(([m, qtd]) => `
-        <div style="margin-bottom:9px">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;gap:8px">
-            <span style="font-size:0.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(m)}</span>
-            <span style="font-size:0.75rem;color:var(--text2);font-weight:700;white-space:nowrap">${qtd}</span>
-          </div>
-          <div style="background:var(--bg);border-radius:5px;height:6px;overflow:hidden">
-            <div style="background:#a855f7;height:6px;border-radius:5px;width:${Math.round((qtd / max) * 100)}%"></div>
-          </div>
-        </div>`).join('')}`
+      ${histBarrasMaterias(ordenado)}`
   }
 
   // Dia a dia — pra enxergar em quais dias você cadastrou mais, menos, ou nada
   const diasSemanaNomes = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado']
-  const hojeZero = new Date(); hojeZero.setHours(0, 0, 0, 0)
-  const dias = []
-  for (let i = 0; i < 7; i++) {
-    const d = new Date(inicio)
-    d.setDate(d.getDate() + i)
-    const dFim = new Date(d); dFim.setHours(23, 59, 59, 999)
-    const questoesDia = questoesJanela.filter(q => {
-      const qd = new Date(q.created_at)
-      return qd >= d && qd <= dFim
-    })
-    const porMateriaDia = {}
-    questoesDia.forEach(q => {
-      const m = q.materia || 'Sem matéria'
-      porMateriaDia[m] = (porMateriaDia[m] || 0) + 1
-    })
-    const materiasResumo = Object.entries(porMateriaDia).sort((a, b) => b[1] - a[1]).map(([m, q]) => `${escHtml(m)} (${q})`).join(' · ')
-    dias.push({ data: d, ehHoje: d.getTime() === hojeZero.getTime(), total: questoesDia.length, materiasResumo })
-  }
-  const maxDia = Math.max(1, ...dias.map(d => d.total))
-
+  const maxDia = Math.max(1, ...dias.map(d => d.lista.length))
   const diaADiaHtml = `
-    <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
+    <div class="hist-dia-bloco" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
       <div style="font-size:0.72rem;color:var(--text2);margin-bottom:8px">Dia a dia</div>
       ${dias.map(d => {
-        const label = `${diasSemanaNomes[d.data.getDay()]}, ${fmt(d.data)}`
-        const semQuestao = d.total === 0
+        const total = d.lista.length
+        const ehHoje = d.iso === hoje
+        const label = `${diasSemanaNomes[histDiaSemana(d.iso)]}, ${histFmt(d.iso)}`
+        const semQuestao = total === 0
+        const materiasResumo = histPorMateria(d.lista).map(([m, q]) => `${escHtml(m)} (${q})`).join(' · ')
         return `
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid var(--border)">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
           <div style="min-width:0">
-            <div style="font-size:0.82rem;font-weight:600;${d.ehHoje ? 'color:var(--accent)' : ''}">${label}${d.ehHoje ? ' · hoje' : ''}</div>
-            <div style="font-size:0.72rem;color:${semQuestao ? 'var(--text2)' : 'var(--text)'};margin-top:2px;${semQuestao ? 'font-style:italic' : ''}">${semQuestao ? 'Nenhuma questão cadastrada' : d.materiasResumo}</div>
+            <div style="font-size:0.82rem;font-weight:600;${ehHoje ? 'color:var(--accent)' : ''}">${label}${ehHoje ? ' · hoje' : ''}</div>
+            <div style="font-size:0.72rem;color:${semQuestao ? 'var(--text2)' : 'var(--text)'};margin-top:2px;${semQuestao ? 'font-style:italic' : ''}">${semQuestao ? 'Nenhuma questão cadastrada' : materiasResumo}</div>
           </div>
-          <span style="flex-shrink:0;font-size:0.88rem;font-weight:700;color:${semQuestao ? 'var(--text2)' : d.total === maxDia ? 'var(--green)' : 'var(--text)'}">${d.total}</span>
+          <span style="flex-shrink:0;font-size:0.95rem;font-weight:700;color:${semQuestao ? 'var(--text2)' : total === maxDia ? 'var(--green)' : 'var(--text)'}">${total}</span>
         </div>`
       }).join('')}
     </div>`
 
-  conteudoEl.innerHTML = resumoHtml + diaADiaHtml
+  conteudoEl.className = 'hist-2col'
+  conteudoEl.innerHTML = `<div>${resumoHtml}</div>${diaADiaHtml}`
 
-  renderTendenciaHistorico()
+  renderTendenciaHistorico(porDia)
 }
 
-function renderTendenciaHistorico() {
+function renderHistoricoMes(labelEl, subEl, conteudoEl, porDia) {
+  const hoje = histDiaBR(new Date())
+  const [anoHoje, mesHoje] = hoje.split('-').map(Number)
+  const idxMes = anoHoje * 12 + (mesHoje - 1) + dashMesOffset
+  const ano = Math.floor(idxMes / 12)
+  const mes = (idxMes % 12) + 1
+  const nomeMes = HIST_MESES[mes - 1]
+  const pad = n => String(n).padStart(2, '0')
+  const diasNoMes = new Date(Date.UTC(ano, mes, 0)).getUTCDate()
+  const primeiro = `${ano}-${pad(mes)}-01`
+  const ultimo = `${ano}-${pad(mes)}-${pad(diasNoMes)}`
+  const ate = ultimo < hoje ? ultimo : hoje           // no mês atual, só conta até hoje
+  const diasContados = Number(ate.slice(8))
+
+  labelEl.textContent = `${nomeMes.charAt(0).toUpperCase()}${nomeMes.slice(1)} de ${ano}`
+  subEl.textContent = `1 a ${diasContados} de ${nomeMes}`
+
+  let totalMes = 0, diasCom = 0
+  const questoesMes = []
+  const celulas = []
+  for (let i = 0; i < histDiaSemana(primeiro); i++) celulas.push('<div style="height:52px"></div>')
+  for (let d = 1; d <= diasNoMes; d++) {
+    const iso = `${ano}-${pad(mes)}-${pad(d)}`
+    const lista = porDia[iso] || []
+    const n = lista.length
+    const futuro = iso > hoje
+    if (!futuro) {
+      totalMes += n
+      if (n > 0) diasCom++
+      questoesMes.push(...lista)
+    }
+    const nivel = futuro ? 'fut' : n === 0 ? '' : n <= 2 ? 'l1' : n <= 4 ? 'l2' : 'l3'
+    const titulo = futuro ? `${pad(d)}/${pad(mes)}` : `${pad(d)}/${pad(mes)}: ${n} ${n === 1 ? 'questão' : 'questões'}`
+    celulas.push(`<div class="hist-cel ${nivel} ${iso === hoje ? 'hoje' : ''}" title="${titulo}"><span class="d">${d}</span><span class="n">${futuro ? '' : n}</span></div>`)
+  }
+
+  const diasEmBranco = diasContados - diasCom
+  const media = (totalMes / diasContados).toFixed(1).replace('.', ',')
+  const caixa = (valor, rotulo, cor) => `<div class="hist-caixa"><div style="font-weight:700;font-size:1.05rem;${cor ? 'color:' + cor : ''}">${valor}</div><div style="font-size:0.68rem;color:var(--text2)">${rotulo}</div></div>`
+
+  const blocoResumo = `
+    <div class="a">
+      <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+        <span class="hist-total">${totalMes}</span>
+        <span style="font-size:0.78rem;color:var(--text2)">${totalMes === 1 ? 'questão cadastrada' : 'questões cadastradas'} ${dashMesOffset === 0 ? 'no mês' : 'em ' + nomeMes}</span>
+      </div>
+      <div class="hist-caixas">
+        ${caixa(`${diasCom} de ${diasContados}`, 'dias com cadastro')}
+        ${caixa(media, 'por dia, em média')}
+        ${caixa(diasEmBranco, 'dias em branco', diasEmBranco > 0 ? 'var(--yellow)' : '')}
+      </div>
+    </div>`
+  const blocoCalendario = `
+    <div class="b">
+      <div class="hist-cal-cab">${['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(x => `<span>${x}</span>`).join('')}</div>
+      <div class="hist-cal">${celulas.join('')}</div>
+      <div style="display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-top:10px;font-size:0.68rem;color:var(--text2)">
+        menos <span class="hist-leg" style="background:var(--surface2)"></span><span class="hist-leg" style="background:#3a2a52"></span><span class="hist-leg" style="background:#6b3fa0"></span><span class="hist-leg" style="background:#a855f7"></span> mais
+      </div>
+    </div>`
+  const blocoMaterias = `
+    <div class="c hist-dia-bloco" style="padding-top:14px;border-top:1px solid var(--border)">
+      <div style="font-size:0.72rem;color:var(--text2);margin-bottom:8px">Por matéria no mês</div>
+      ${questoesMes.length ? histBarrasMaterias(histPorMateria(questoesMes)) : `<div style="color:var(--text2);font-size:0.85rem">Nenhuma questão cadastrada ${dashMesOffset === 0 ? 'neste mês' : 'nesse mês'}.</div>`}
+    </div>`
+
+  conteudoEl.className = 'hist-mes'
+  conteudoEl.innerHTML = blocoResumo + blocoCalendario + blocoMaterias
+}
+
+function renderTendenciaHistorico(porDia) {
   const el = document.getElementById('historico-tendencia')
   if (!el) return
-  const questoesTodas = questoesVisiveis()
+  porDia = porDia || histQuestoesPorDia()
 
   const blocos = []
   for (let i = 7; i >= 0; i--) {
     const offset = -i
-    const { inicio, fim } = janelaHistorico(offset)
-    const fimCompleto = new Date(fim); fimCompleto.setHours(23, 59, 59, 999)
-    const qtd = questoesTodas.filter(q => {
-      if (!q.created_at) return false
-      const d = new Date(q.created_at)
-      return d >= inicio && d <= fimCompleto
-    }).length
+    const { inicio } = janelaHistorico(offset)
+    let qtd = 0
+    for (let k = 0; k < 7; k++) qtd += (porDia[histAddDias(inicio, k)] || []).length
     blocos.push({ offset, qtd, inicio })
   }
 
@@ -3424,10 +3573,11 @@ function renderTendenciaHistorico() {
   el.innerHTML = blocos.map(b => {
     const alturaPx = b.qtd ? Math.max(4, Math.round((b.qtd / max) * 46)) : 2
     const selecionada = b.offset === dashSemanaOffset
+    const p = b.inicio.split('-')
     return `
-      <div onclick="dashSemanaOffset=${b.offset};renderHistoricoCadastro()" title="${b.qtd} questão(ões) no período de ${b.inicio.toLocaleDateString('pt-BR')}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer">
+      <div onclick="dashSemanaOffset=${b.offset};renderHistoricoCadastro()" title="${b.qtd} questão(ões) no período de ${p[2]}/${p[1]}/${p[0]}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer">
         <div style="width:100%;max-width:22px;height:${alturaPx}px;border-radius:4px 4px 0 0;background:${selecionada ? '#a855f7' : 'var(--surface2)'};border:1px solid ${selecionada ? '#a855f7' : 'var(--border)'};transition:all 0.2s"></div>
-        <span style="font-size:0.6rem;color:${selecionada ? '#a855f7' : 'var(--text2)'}">${b.inicio.getDate()}/${b.inicio.getMonth() + 1}</span>
+        <span style="font-size:0.6rem;color:${selecionada ? '#a855f7' : 'var(--text2)'}">${Number(p[2])}/${Number(p[1])}</span>
       </div>`
   }).join('')
 }
@@ -8442,83 +8592,135 @@ async function carregarDados() {
 // ===== MINHA ROTINA (escala semanal: sono, estudo, pausas, lazer, trabalho e folgas) =====
 // Tudo fica salvo como um único JSON na tabela "Configurações" (chave "rotina_config"),
 // então NÃO precisa de SQL novo e funciona em qualquer Supabase já configurado.
+// Versão 2: escala 5x2 com semanas A e B, horário de dia útil x fim de semana/feriado e lista de feriados.
 const ROTINA_CHAVE = 'rotina_config'
 const ROTINA_TIPOS = {
-  sono:         { rotulo: 'Sono',         cor: '#8b5cf6', icone: 'fa-moon' },
-  estudo:       { rotulo: 'Estudo',       cor: '#4f8ef7', icone: 'fa-book-open' },
-  trabalho:     { rotulo: 'Trabalho',     cor: '#f59e0b', icone: 'fa-briefcase' },
-  pausa:        { rotulo: 'Pausa',        cor: '#14b8a6', icone: 'fa-mug-hot' },
-  lazer:        { rotulo: 'Lazer',        cor: '#ec4899', icone: 'fa-gamepad' },
-  deslocamento: { rotulo: 'Deslocamento', cor: '#94a3b8', icone: 'fa-car' },
-  pessoal:      { rotulo: 'Pessoal',      cor: '#22c55e', icone: 'fa-home' }
+  sono:         { rotulo: 'Sono',                 cor: '#8b5cf6', icone: 'fa-moon' },
+  estudo:       { rotulo: 'Estudo',               cor: '#4f8ef7', icone: 'fa-book-open' },
+  trabalho:     { rotulo: 'Trabalho',             cor: '#f59e0b', icone: 'fa-briefcase' },
+  refeicao:     { rotulo: 'Refeição / intervalo', cor: '#f43f5e', icone: 'fa-utensils' },
+  pausa:        { rotulo: 'Pausa',                cor: '#14b8a6', icone: 'fa-mug-hot' },
+  lazer:        { rotulo: 'Lazer',                cor: '#ec4899', icone: 'fa-gamepad' },
+  deslocamento: { rotulo: 'Deslocamento',         cor: '#94a3b8', icone: 'fa-car' },
+  pessoal:      { rotulo: 'Pessoal',              cor: '#22c55e', icone: 'fa-home' }
 }
 const ROTINA_DIAS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado']
 const ROTINA_DIAS_CURTO = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']
-const ROTINA_MODELOS = { trabalho: 'Dia de trabalho', folga: 'Dia de folga' }
+const ROTINA_MODELOS = { util: 'Dia útil', fim: 'Fim de semana / feriado', folga: 'Folga' }
 
 let rotinaCfg = null          // configuração carregada do Supabase (null = ainda não carregou / usar padrão)
 let rotinaCfgOk = false       // true só quando a leitura do Supabase deu certo (evita sobrescrever por engano)
-let rotinaModeloSel = 'trabalho'
+let rotinaModeloSel = 'util'
 let rotinaEditandoId = null
+let rotinaFeriadosAberto = false
 let rotinaFilaSalvar = Promise.resolve()
 
-// Rotina inicial (a que você descreveu). Tudo pode ser editado na tela.
+// Rotina inicial. Tudo pode ser editado na tela.
 function rotinaPadrao() {
   const b = (id, ini, fim, tipo, titulo) => ({ id, ini, fim, tipo, titulo })
+  const f = (id, data, nome) => ({ id, data, nome })   // data 'MM-DD' = todo ano; 'AAAA-MM-DD' = só aquele dia
   return {
-    versao: 1,
+    versao: 2,
     metaSono: { deitar: '23:00', acordar: '06:00' },
-    // Domingo a sexta = trabalho, sábado = folga (escala atual 6x1). Dá para mudar em "Minha semana".
-    semana: ['trabalho', 'trabalho', 'trabalho', 'trabalho', 'trabalho', 'trabalho', 'folga'],
+    // Escala 5x2 a partir de 14/12/2026. Semana A: folga quinta e sábado. Semana B: folga quinta e domingo.
+    escala: { inicioA: '2026-12-14', folgaA: [4, 6], folgaB: [4, 0] },
+    feriados: [
+      f('h01', '01-01', 'Confraternização Universal'),
+      f('h02', '03-25', 'Data Magna do Ceará'),
+      f('h03', '2027-03-26', 'Sexta-feira Santa'),
+      f('h04', '04-21', 'Tiradentes'),
+      f('h05', '05-01', 'Dia do Trabalho'),
+      f('h06', '09-07', 'Independência do Brasil'),
+      f('h07', '10-12', 'Nossa Senhora Aparecida'),
+      f('h08', '11-02', 'Finados'),
+      f('h09', '11-15', 'Proclamação da República'),
+      f('h10', '11-20', 'Consciência Negra'),
+      f('h11', '12-25', 'Natal')
+    ],
     modelos: {
-      trabalho: [
-        b('t01', '00:00', '06:00', 'sono', 'Sono'),
-        b('t02', '06:00', '07:00', 'pessoal', 'Higiene, preparação e café da manhã'),
-        b('t03', '07:00', '07:10', 'deslocamento', 'Levar minha namorada ao trabalho'),
-        b('t04', '07:10', '11:00', 'estudo', 'Período principal de estudos'),
-        b('t05', '11:00', '13:00', 'pessoal', 'Buscar minha namorada, preparar almoço e almoçar'),
-        b('t06', '13:00', '13:20', 'lazer', 'Descanso e celular'),
-        b('t07', '13:20', '15:00', 'estudo', 'Segundo período de estudos'),
-        b('t08', '15:00', '15:30', 'pessoal', 'Banho, higiene e preparação para o trabalho'),
-        b('t09', '15:30', '16:00', 'deslocamento', 'Ida até o trabalho'),
-        b('t10', '16:00', '22:00', 'trabalho', 'Trabalho na provedora de internet'),
-        b('t11', '22:00', '22:30', 'deslocamento', 'Retorno para casa'),
-        b('t12', '22:30', '23:00', 'pessoal', 'Jantar e higiene'),
-        b('t13', '23:00', '00:00', 'lazer', 'Tempo pessoal e preparação para dormir')
+      // Dia útil: na empresa das 14:00 às 22:12 (7h12 de jornada + 1h de intervalo).
+      // O horário do intervalo (18:00–19:00) é uma suposição: ajuste para o seu.
+      util: [
+        b('u01', '00:00', '06:00', 'sono', 'Sono'),
+        b('u02', '06:00', '07:00', 'pessoal', 'Higiene, preparação e café da manhã'),
+        b('u03', '07:00', '07:10', 'deslocamento', 'Levar minha namorada ao trabalho'),
+        b('u04', '07:10', '11:00', 'estudo', 'Período principal de estudos'),
+        b('u05', '11:00', '12:30', 'pessoal', 'Buscar minha namorada, preparar almoço e almoçar'),
+        b('u06', '12:30', '13:00', 'pessoal', 'Banho e preparação para o trabalho'),
+        b('u07', '13:00', '13:30', 'lazer', 'Descanso e celular'),
+        b('u08', '13:30', '14:00', 'deslocamento', 'Ida até o trabalho'),
+        b('u09', '14:00', '18:00', 'trabalho', 'Trabalho na provedora de internet'),
+        b('u10', '18:00', '19:00', 'refeicao', 'Almoço / intervalo na empresa'),
+        b('u11', '19:00', '22:12', 'trabalho', 'Trabalho na provedora de internet'),
+        b('u12', '22:12', '22:42', 'deslocamento', 'Retorno para casa'),
+        b('u13', '22:42', '23:12', 'pessoal', 'Jantar e higiene'),
+        b('u14', '23:12', '00:00', 'lazer', 'Tempo pessoal e preparação para dormir')
       ],
-      // Sugestão inicial para a folga — ajuste do seu jeito.
+      // Fim de semana e feriado: na empresa das 12:00 às 20:12.
+      fim: [
+        b('w01', '00:00', '06:00', 'sono', 'Sono'),
+        b('w02', '06:00', '07:00', 'pessoal', 'Higiene, preparação e café da manhã'),
+        b('w03', '07:00', '07:10', 'deslocamento', 'Levar minha namorada ao trabalho'),
+        b('w04', '07:10', '10:30', 'estudo', 'Período de estudos'),
+        b('w05', '10:30', '11:30', 'pessoal', 'Almoço e preparação para o trabalho'),
+        b('w06', '11:30', '12:00', 'deslocamento', 'Ida até o trabalho'),
+        b('w07', '12:00', '16:00', 'trabalho', 'Trabalho na provedora de internet'),
+        b('w08', '16:00', '17:00', 'refeicao', 'Almoço / intervalo na empresa'),
+        b('w09', '17:00', '20:12', 'trabalho', 'Trabalho na provedora de internet'),
+        b('w10', '20:12', '20:42', 'deslocamento', 'Retorno para casa'),
+        b('w11', '20:42', '21:12', 'pessoal', 'Jantar e higiene'),
+        b('w12', '21:12', '00:00', 'lazer', 'Tempo pessoal e preparação para dormir')
+      ],
+      // Folga: sugestão inicial — ajuste do seu jeito.
       folga: [
-        b('f01', '00:00', '06:00', 'sono', 'Sono'),
-        b('f02', '06:00', '07:00', 'pessoal', 'Higiene, preparação e café da manhã'),
-        b('f03', '07:00', '07:10', 'deslocamento', 'Levar minha namorada ao trabalho'),
-        b('f04', '07:10', '11:00', 'estudo', 'Estudo (opcional na folga)'),
-        b('f05', '11:00', '13:00', 'pessoal', 'Almoço e casa'),
-        b('f06', '13:00', '22:30', 'lazer', 'Descanso e tempo com a namorada'),
-        b('f07', '22:30', '23:00', 'pessoal', 'Jantar e higiene'),
-        b('f08', '23:00', '00:00', 'lazer', 'Tempo pessoal e preparação para dormir')
+        b('g01', '00:00', '06:00', 'sono', 'Sono'),
+        b('g02', '06:00', '07:00', 'pessoal', 'Higiene, preparação e café da manhã'),
+        b('g03', '07:00', '07:10', 'deslocamento', 'Levar minha namorada ao trabalho'),
+        b('g04', '07:10', '11:00', 'estudo', 'Estudo (opcional na folga)'),
+        b('g05', '11:00', '13:00', 'pessoal', 'Almoço e casa'),
+        b('g06', '13:00', '22:30', 'lazer', 'Descanso e tempo com a namorada'),
+        b('g07', '22:30', '23:00', 'pessoal', 'Jantar e higiene'),
+        b('g08', '23:00', '00:00', 'lazer', 'Tempo pessoal e preparação para dormir')
       ]
     }
   }
 }
 
-// Garante que o que veio do banco tem o formato certo (se algo vier estranho, usa o padrão)
+// Garante que o que veio do banco tem o formato certo. Configuração da versão 1 (antes da escala A/B)
+// é convertida: mantém a meta de sono e o modelo de folga; o resto vem da rotina nova.
 function rotinaNormalizar(c) {
   const pad = rotinaPadrao()
   if (!c || typeof c !== 'object') return pad
   const okBloco = b => b && typeof b.id === 'string' && ROTINA_TIPOS[b.tipo] &&
     rotinaParaMin(b.ini) !== null && rotinaParaMin(b.fim) !== null
-  const modelos = {}
-  ;['trabalho', 'folga'].forEach(k => {
-    const lista = c.modelos && c.modelos[k]
-    modelos[k] = Array.isArray(lista)
-      ? lista.filter(okBloco).map(b => ({ id: b.id, ini: b.ini, fim: b.fim, tipo: b.tipo, titulo: String(b.titulo || '') }))
-      : pad.modelos[k]
-  })
-  const semana = Array.isArray(c.semana) && c.semana.length === 7
-    ? c.semana.map(x => x === 'folga' ? 'folga' : 'trabalho') : pad.semana
+  const limpaBlocos = lista => lista.filter(okBloco)
+    .map(b => ({ id: b.id, ini: b.ini, fim: b.fim, tipo: b.tipo, titulo: String(b.titulo || '') }))
   const ms = c.metaSono && rotinaParaMin(c.metaSono.deitar) !== null && rotinaParaMin(c.metaSono.acordar) !== null
     ? { deitar: c.metaSono.deitar, acordar: c.metaSono.acordar } : pad.metaSono
-  return { versao: 1, metaSono: ms, semana, modelos }
+
+  if (c.versao !== 2) {
+    const folga = c.modelos && Array.isArray(c.modelos.folga) ? limpaBlocos(c.modelos.folga) : pad.modelos.folga
+    return { ...pad, metaSono: ms, modelos: { ...pad.modelos, folga } }
+  }
+
+  const modelos = {}
+  ;['util', 'fim', 'folga'].forEach(k => {
+    const lista = c.modelos && c.modelos[k]
+    modelos[k] = Array.isArray(lista) ? limpaBlocos(lista) : pad.modelos[k]
+  })
+  const dias = a => Array.isArray(a) && a.every(n => Number.isInteger(Number(n)) && Number(n) >= 0 && Number(n) <= 6)
+    ? [...new Set(a.map(Number))] : null   // lista com item inválido → usa o padrão
+  const e = c.escala || {}
+  const escala = {
+    inicioA: rotinaISOValida(e.inicioA) ? e.inicioA : pad.escala.inicioA,
+    folgaA: dias(e.folgaA) || pad.escala.folgaA,
+    folgaB: dias(e.folgaB) || pad.escala.folgaB
+  }
+  const okData = s => rotinaISOValida(s) || /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(String(s))
+  const feriados = Array.isArray(c.feriados)
+    ? c.feriados.filter(f => f && okData(f.data)).map((f, i) => ({ id: String(f.id || 'h' + i), data: f.data, nome: String(f.nome || 'Feriado') }))
+    : pad.feriados
+  return { versao: 2, metaSono: ms, escala, feriados, modelos }
 }
 
 function getRotina() {
@@ -8552,10 +8754,41 @@ function rotinaFmt(min) {
   return m ? `${h}h${String(m).padStart(2, '0')}` : `${h}h`
 }
 
-// Dia da semana de HOJE no fuso de Brasília (0 = domingo ... 6 = sábado)
-function rotinaDiaSemanaHoje() {
-  const s = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short' }).format(new Date())
-  return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(s)
+// ----- Datas (sempre no fuso de Brasília, como texto AAAA-MM-DD) -----
+function rotinaHojeISO() {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date())
+}
+function rotinaISOValida(s) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(s))) return false
+  const t = new Date(rotinaUTC(s))
+  return !isNaN(t) && t.toISOString().slice(0, 10) === s
+}
+function rotinaUTC(iso) {
+  const [y, m, d] = iso.split('-').map(Number)
+  return Date.UTC(y, m - 1, d)
+}
+function rotinaAddDias(iso, n) { return new Date(rotinaUTC(iso) + n * 86400000).toISOString().slice(0, 10) }
+function rotinaDiaSemanaISO(iso) { return new Date(rotinaUTC(iso)).getUTCDay() }   // 0 = domingo ... 6 = sábado
+function rotinaDiaSemanaHoje() { return rotinaDiaSemanaISO(rotinaHojeISO()) }
+function rotinaFmtData(iso) { const p = iso.split('-'); return p[2] + '/' + p[1] }
+
+// Semana A ou B de uma data: blocos de 7 dias contados a partir do início da Semana A
+function rotinaSemana(cfg, iso) {
+  const dias = Math.round((rotinaUTC(iso) - rotinaUTC(cfg.escala.inicioA)) / 86400000)
+  const n = Math.floor(dias / 7)
+  return { sem: ((n % 2) + 2) % 2 === 0 ? 'A' : 'B', inicio: rotinaAddDias(cfg.escala.inicioA, n * 7) }
+}
+function rotinaFeriado(cfg, iso) {
+  const f = cfg.feriados.find(x => x.data === iso || x.data === iso.slice(5))
+  return f ? f.nome : null
+}
+// Que tipo de dia é essa data? 'folga' | 'fim' (fim de semana ou feriado) | 'util'
+function rotinaTipoDoDia(cfg, iso) {
+  const idx = rotinaDiaSemanaISO(iso)
+  const folgas = rotinaSemana(cfg, iso).sem === 'A' ? cfg.escala.folgaA : cfg.escala.folgaB
+  if (folgas.includes(idx)) return 'folga'
+  if (idx === 0 || idx === 6 || rotinaFeriado(cfg, iso)) return 'fim'
+  return 'util'
 }
 
 // Trechos contínuos de 1 dia (1440 min) que obedecem a uma condição
@@ -8576,9 +8809,10 @@ function rotinaIntervalos(ocup, cond) {
 }
 function rotinaDuracaoIntervalo(r) { return r[1] >= r[0] ? r[1] - r[0] : 1440 - r[0] + r[1] }
 
-// Analisa um dia (lista de blocos): totais por tipo, horário sem destino e sobreposições
+// Analisa um dia (lista de blocos): totais por tipo, horário sem destino, sobreposições e tempo na empresa
 function rotinaAnalisar(blocos) {
   const ocup = new Array(1440).fill(0)
+  const emp = new Array(1440).fill(0)      // minutos de trabalho + intervalo (tempo na empresa)
   const porTipo = {}
   Object.keys(ROTINA_TIPOS).forEach(t => { porTipo[t] = 0 })
   const fatias = []
@@ -8586,14 +8820,19 @@ function rotinaAnalisar(blocos) {
     const ini = rotinaParaMin(b.ini), dur = rotinaDur(b.ini, b.fim)
     if (ini === null || !dur) return
     porTipo[b.tipo] += dur
-    for (let k = 0; k < dur; k++) ocup[(ini + k) % 1440]++
+    for (let k = 0; k < dur; k++) {
+      ocup[(ini + k) % 1440]++
+      if (b.tipo === 'trabalho' || b.tipo === 'refeicao') emp[(ini + k) % 1440]++
+    }
     if (ini + dur <= 1440) fatias.push({ ini, fim: ini + dur, b })
     else { fatias.push({ ini, fim: 1440, b }); fatias.push({ ini: 0, fim: ini + dur - 1440, b }) }
   })
   const lacunas = rotinaIntervalos(ocup, v => v === 0)
   const sobrepostos = rotinaIntervalos(ocup, v => v > 1)
   const livre = lacunas.reduce((s, r) => s + rotinaDuracaoIntervalo(r), 0)
-  return { porTipo, fatias, lacunas, sobrepostos, livre }
+  const runsEmp = rotinaIntervalos(emp, v => v > 0).sort((x, y) => rotinaDuracaoIntervalo(y) - rotinaDuracaoIntervalo(x))
+  const empresa = runsEmp.length ? runsEmp[0] : null   // maior trecho seguido na empresa
+  return { porTipo, fatias, lacunas, sobrepostos, livre, empresa }
 }
 
 // ----- Salvar (fila: nunca grava duas vezes ao mesmo tempo, evita linha duplicada) -----
@@ -8647,23 +8886,35 @@ function renderRotina() {
   }
 
   const cfg = getRotina()
-  const an = { trabalho: rotinaAnalisar(cfg.modelos.trabalho), folga: rotinaAnalisar(cfg.modelos.folga) }
-  const hojeIdx = rotinaDiaSemanaHoje()
-  const tipoHoje = cfg.semana[hojeIdx] || 'trabalho'
+  const an = { util: rotinaAnalisar(cfg.modelos.util), fim: rotinaAnalisar(cfg.modelos.fim), folga: rotinaAnalisar(cfg.modelos.folga) }
+  const hojeISO = rotinaHojeISO()
+  const tipoHoje = rotinaTipoDoDia(cfg, hojeISO)
   const aHoje = an[tipoHoje]
+  const semHoje = rotinaSemana(cfg, hojeISO)
 
-  // Totais da semana
-  let estudoMeta = 0, estudoOpc = 0, sonoTotal = 0
-  cfg.semana.forEach(m => {
-    if (m === 'folga') estudoOpc += an.folga.porTipo.estudo
-    else estudoMeta += an.trabalho.porTipo.estudo
-    sonoTotal += an[m].porTipo.sono
-  })
-  const sonoMedia = sonoTotal / 7
+  // Resumo de uma semana (7 dias a partir de "inicio"), já considerando feriados
+  const resumoSemana = inicio => {
+    const dias = []
+    let meta = 0, opc = 0, sono = 0, trab = 0
+    for (let i = 0; i < 7; i++) {
+      const iso = rotinaAddDias(inicio, i)
+      const tipo = rotinaTipoDoDia(cfg, iso)
+      const x = an[tipo]
+      if (tipo === 'folga') opc += x.porTipo.estudo; else meta += x.porTipo.estudo
+      sono += x.porTipo.sono
+      trab += x.porTipo.trabalho
+      dias.push({ iso, idx: rotinaDiaSemanaISO(iso), tipo, x, feriado: rotinaFeriado(cfg, iso) })
+    }
+    return { dias, meta, opc, sonoMedia: sono / 7, trab }
+  }
+  const semAtual = resumoSemana(semHoje.inicio)
+  const proxInicio = rotinaAddDias(semHoje.inicio, 7)
+  const semProx = resumoSemana(proxInicio)
   const metaSonoMin = rotinaDur(cfg.metaSono.deitar, cfg.metaSono.acordar)
-  const sonoOk = metaSonoMin > 0 && sonoMedia >= metaSonoMin
-  const difSono = Math.max(0, metaSonoMin - sonoMedia)
+  const sonoOk = metaSonoMin > 0 && semAtual.sonoMedia >= metaSonoMin
+  const difSono = Math.max(0, metaSonoMin - semAtual.sonoMedia)
 
+  const rotuloTipo = { util: 'Dia útil', fim: 'Fim de semana / feriado', folga: 'Folga' }
   const stat = (icone, cor, valor, rotulo, sub) => `
     <div class="stat-box" style="padding:14px 10px">
       <div class="stat-icon" style="background:${cor}22;color:${cor}"><i class="fas ${icone}"></i></div>
@@ -8674,9 +8925,9 @@ function renderRotina() {
 
   const cards = `
     <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
-      ${stat('fa-book-open', '#4f8ef7', rotinaFmt(aHoje.porTipo.estudo), 'Estudo hoje', tipoHoje === 'folga' ? 'Folga · opcional' : 'Dia de trabalho')}
-      ${stat('fa-calendar-week', '#4f8ef7', rotinaFmt(estudoMeta), 'Estudo na semana', estudoOpc > 0 ? `+ ${rotinaFmt(estudoOpc)} opcionais` : 'nos dias de trabalho')}
-      ${stat('fa-moon', sonoOk ? '#22c55e' : '#f59e0b', rotinaFmt(sonoMedia), 'Sono por noite', sonoOk ? 'meta atingida ✅' : `meta ${rotinaFmt(metaSonoMin)}`)}
+      ${stat('fa-book-open', '#4f8ef7', rotinaFmt(aHoje.porTipo.estudo), 'Estudo hoje', tipoHoje === 'folga' ? 'Folga · opcional' : rotuloTipo[tipoHoje])}
+      ${stat('fa-calendar-week', '#4f8ef7', rotinaFmt(semAtual.meta), 'Estudo na semana', `Semana ${semHoje.sem}` + (semAtual.opc > 0 ? ` · + ${rotinaFmt(semAtual.opc)} opcionais` : ''))}
+      ${stat('fa-moon', sonoOk ? '#22c55e' : '#f59e0b', rotinaFmt(semAtual.sonoMedia), 'Sono por noite', sonoOk ? 'meta atingida ✅' : `meta ${rotinaFmt(metaSonoMin)}`)}
       ${stat('fa-hourglass-half', aHoje.livre > 0 ? '#f59e0b' : '#22c55e', rotinaFmt(aHoje.livre), 'Sem destino hoje', aHoje.livre > 0 ? 'horas não planejadas' : 'dia todo planejado')}
     </div>`
 
@@ -8700,7 +8951,9 @@ function renderRotina() {
   }).join('')
 
   const fmtRuns = runs => runs.map(r => `${rotinaHora(r[0])}–${rotinaHora(r[1])} (${rotinaFmt(rotinaDuracaoIntervalo(r))})`).join(' · ')
+  const janela = a.empresa ? `${rotinaHora(a.empresa[0])}–${rotinaHora(a.empresa[1])}` : ''
   const avisos =
+    (a.empresa && sel !== 'folga' ? `<div class="rot-aviso info"><i class="fas fa-briefcase"></i><div>Na empresa: <strong>${janela}</strong> (${rotinaFmt(rotinaDuracaoIntervalo(a.empresa))} no total, sendo ${rotinaFmt(a.porTipo.trabalho)} de trabalho e ${rotinaFmt(a.porTipo.refeicao)} de intervalo).</div></div>` : '') +
     (a.sobrepostos.length ? `<div class="rot-aviso erro"><i class="fas fa-triangle-exclamation"></i><div><strong>Horários sobrepostos:</strong> ${fmtRuns(a.sobrepostos)}. Ajuste os blocos para o dia não ficar contado em dobro.</div></div>` : '') +
     (a.lacunas.length ? `<div class="rot-aviso"><i class="fas fa-circle-info"></i><div><strong>Sem destino:</strong> ${fmtRuns(a.lacunas)}.</div></div>` : '') +
     (sel === 'folga' ? `<div class="rot-aviso info"><i class="fas fa-umbrella-beach"></i><div>Em dias de folga o estudo é <strong>opcional</strong>: não conta como meta nem como falta.</div></div>` : '')
@@ -8732,31 +8985,73 @@ function renderRotina() {
       <button class="btn btn-primary btn-full" style="margin-top:6px" onclick="rotinaAbrirNovoBloco()"><i class="fas fa-plus"></i> Adicionar bloco</button>
     </div>`
 
-  // ----- Card "Minha semana" -----
-  const linhasSemana = cfg.semana.map((m, i) => {
-    const x = an[m]
+  // ----- Card "Minha escala" (semanas A e B) -----
+  const chipsFolga = (sem, lista) => `<div style="display:flex;gap:6px;margin-bottom:12px">` + ROTINA_DIAS_CURTO.map((n, i) =>
+    `<button class="rot-chip ${lista.includes(i) ? 'on folgaon' : ''}" style="flex:1;min-width:0;padding:9px 0;text-align:center" onclick="rotinaAlternarFolga('${sem}', ${i})">${n}</button>`).join('') + `</div>`
+
+  const linhasSemana = (resumo, titulo, sem, inicio) => {
+    const fim = rotinaAddDias(inicio, 6)
+    const linhas = resumo.dias.map(d => {
+      const emp = an[d.tipo].empresa
+      const det = d.tipo === 'folga' ? 'Folga' : `Trabalho ${emp ? rotinaHora(emp[0]) + '–' + rotinaHora(emp[1]) : ''}`
+      const cor = d.tipo === 'folga' ? 'var(--green)' : '#f59e0b'
+      return `
+        <div class="rot-dia ${d.iso === hojeISO ? 'hoje' : ''}">
+          <div class="rot-dia-nome">${ROTINA_DIAS_CURTO[d.idx]}<span class="rot-hoje" style="color:var(--text2)">${rotinaFmtData(d.iso)}</span>${d.iso === hojeISO ? '<span class="rot-hoje">hoje</span>' : ''}</div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:0.82rem;font-weight:600;color:${cor}">${det}</div>
+            ${d.feriado ? `<div style="font-size:0.72rem;color:var(--text2)"><i class="fas fa-flag"></i> ${escHtml(d.feriado)}</div>` : ''}
+          </div>
+          <div style="font-size:0.8rem;font-weight:600;color:#4f8ef7;white-space:nowrap"><i class="fas fa-book-open"></i> ${rotinaFmt(d.x.porTipo.estudo)}${d.tipo === 'folga' ? ' (opc.)' : ''}</div>
+        </div>`
+    }).join('')
     return `
-      <div class="rot-dia ${i === hojeIdx ? 'hoje' : ''}">
-        <div class="rot-dia-nome">${ROTINA_DIAS_CURTO[i]}${i === hojeIdx ? '<span class="rot-hoje">hoje</span>' : ''}</div>
-        <div class="rot-tog">
-          <button class="${m === 'trabalho' ? 'on' : ''}" onclick="rotinaDefinirDia(${i}, 'trabalho')">Trabalho</button>
-          <button class="${m === 'folga' ? 'on folga' : ''}" onclick="rotinaDefinirDia(${i}, 'folga')">Folga</button>
-        </div>
-        <div class="rot-dia-nums">
-          <span style="color:#4f8ef7"><i class="fas fa-book-open"></i> ${rotinaFmt(x.porTipo.estudo)}${m === 'folga' ? ' (opc.)' : ''}</span>
-          <span style="color:#f59e0b"><i class="fas fa-briefcase"></i> ${rotinaFmt(x.porTipo.trabalho)}</span>
-        </div>
+      <div style="margin-top:14px">
+        <div style="font-size:0.85rem;font-weight:700;margin-bottom:8px">${titulo} · Semana ${sem} <span style="font-weight:400;color:var(--text2)">(${rotinaFmtData(inicio)} a ${rotinaFmtData(fim)})</span></div>
+        ${linhas}
+        <div style="font-size:0.78rem;color:var(--text2)">Estudo na semana: <strong style="color:var(--text)">${rotinaFmt(resumo.meta)}</strong>${resumo.opc > 0 ? ` (+ ${rotinaFmt(resumo.opc)} opcionais nas folgas)` : ''} · Trabalho: <strong style="color:var(--text)">${rotinaFmt(resumo.trab)}</strong></div>
       </div>`
-  }).join('')
-  const cardSemana = `
+  }
+
+  const cardEscala = `
     <div class="card">
-      <div class="card-title"><span class="card-title-icon" style="background:rgba(34,197,94,0.15);color:var(--green)"><i class="fas fa-calendar-week"></i></span>Minha semana</div>
-      <p style="font-size:0.82rem;color:var(--text2);margin-bottom:12px">Escolha, para cada dia, se ele segue o modelo de <strong>trabalho</strong> ou de <strong>folga</strong>. É daqui que sai quanto você tem para estudar na semana.</p>
-      ${linhasSemana}
+      <div class="card-title"><span class="card-title-icon" style="background:rgba(34,197,94,0.15);color:var(--green)"><i class="fas fa-calendar-week"></i></span>Minha escala (5x2)</div>
+      <p style="font-size:0.82rem;color:var(--text2);margin-bottom:12px">Toque nos dias de <strong>folga</strong> de cada semana. Os outros dias são de trabalho: <strong>dia útil</strong> ou <strong>fim de semana/feriado</strong>, cada um com o seu horário em “Meu dia”.</p>
+      <div style="font-size:0.8rem;font-weight:600;margin-bottom:6px">Folgas da Semana A</div>${chipsFolga('A', cfg.escala.folgaA)}
+      <div style="font-size:0.8rem;font-weight:600;margin-bottom:6px">Folgas da Semana B</div>${chipsFolga('B', cfg.escala.folgaB)}
+      <div class="form-group" style="margin-bottom:0"><label>Semana A começa em</label><input type="date" id="rotina-inicio-a" value="${escHtml(cfg.escala.inicioA)}" onchange="rotinaSalvarInicioA()"></div>
+      <div style="font-size:0.74rem;color:var(--text2);margin-top:6px">As semanas se alternam de 7 em 7 dias a partir dessa data (14/12/2026 é uma segunda-feira, então as semanas vão de segunda a domingo).</div>
+      ${hojeISO < cfg.escala.inicioA ? `<div class="rot-aviso" style="margin-top:12px"><i class="fas fa-circle-info"></i><div>A nova escala começa em <strong>${rotinaFmtData(cfg.escala.inicioA)}</strong>. Até lá, os dias abaixo mostram como ela ficaria.</div></div>` : ''}
+      ${linhasSemana(semAtual, 'Esta semana', semHoje.sem, semHoje.inicio)}
+      ${linhasSemana(semProx, 'Próxima semana', rotinaSemana(cfg, proxInicio).sem, proxInicio)}
+    </div>`
+
+  // ----- Card "Feriados" -----
+  const fmtDataFer = d => d.length === 5 ? `${d.slice(3)}/${d.slice(0, 2)} · todo ano` : `${d.slice(8)}/${d.slice(5, 7)}/${d.slice(0, 4)}`
+  const feriadosOrd = cfg.feriados.slice().sort((x, y) => (x.data.length === 5 ? x.data : x.data.slice(5)).localeCompare(y.data.length === 5 ? y.data : y.data.slice(5)))
+  const listaFer = feriadosOrd.map(f => `
+    <div class="rot-bloco" style="border-left:4px solid #f59e0b">
+      <div class="rot-bloco-corpo">
+        <div class="rot-bloco-titulo">${escHtml(f.nome)}</div>
+        <div class="rot-bloco-sub">${escHtml(fmtDataFer(f.data))}</div>
+      </div>
+      <button onclick="rotinaRemoverFeriado('${escAttr(f.id)}')" title="Remover" aria-label="Remover"><i class="fas fa-trash"></i></button>
+    </div>`).join('')
+  const cardFeriados = `
+    <div class="card">
+      <details ${rotinaFeriadosAberto ? 'open' : ''} ontoggle="rotinaFeriadosAberto = this.open">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.95rem;min-height:40px;display:flex;align-items:center;gap:10px"><span class="card-title-icon" style="background:rgba(245,158,11,0.15);color:var(--yellow);width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center"><i class="fas fa-flag"></i></span>Feriados (${cfg.feriados.length})</summary>
+        <p style="font-size:0.82rem;color:var(--text2);margin:10px 0 12px">Em feriado que não cai na sua folga, vale o horário de <strong>fim de semana/feriado</strong>. A lista inicial traz os feriados nacionais e a Data Magna do Ceará: confira com a empresa e acrescente os municipais.</p>
+        ${listaFer}
+        <div class="form-group"><label>Novo feriado</label><input type="date" id="rotina-fer-data"></div>
+        <div class="form-group"><input type="text" id="rotina-fer-nome" maxlength="50" placeholder="Nome (ex.: Aniversário de Maracanaú)"></div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;margin-bottom:12px"><input type="checkbox" id="rotina-fer-todoano" style="width:auto"> Repete todo ano</label>
+        <button class="btn btn-ghost btn-full" onclick="rotinaAdicionarFeriado()"><i class="fas fa-plus"></i> Adicionar feriado</button>
+      </details>
     </div>`
 
   // ----- Card "Meta de sono" -----
-  const sonoTrab = an.trabalho.porTipo.sono, sonoFolga = an.folga.porTipo.sono
+  const sonoUtil = an.util.porTipo.sono, sonoFim = an.fim.porTipo.sono, sonoFolga = an.folga.porTipo.sono
   const cardSono = `
     <div class="card">
       <div class="card-title"><span class="card-title-icon" style="background:rgba(139,92,246,0.15);color:#8b5cf6"><i class="fas fa-moon"></i></span>Meta de sono</div>
@@ -8765,9 +9060,9 @@ function renderRotina() {
         <div class="form-group" style="flex:1"><label>Acordar às</label><input type="time" id="rotina-sono-acordar" value="${escHtml(cfg.metaSono.acordar)}" onchange="rotinaSalvarMetaSono()"></div>
       </div>
       <div class="rot-aviso ${sonoOk ? 'ok' : ''}" style="margin-bottom:8px"><i class="fas ${sonoOk ? 'fa-circle-check' : 'fa-bed'}"></i>
-        <div>Meta: <strong>${rotinaFmt(metaSonoMin)}</strong> por noite. Sua rotina atual: <strong>${rotinaFmt(sonoMedia)}</strong> em média${sonoOk ? ' — meta atingida! ✅' : ` — faltam <strong>${rotinaFmt(difSono)}</strong> por noite.`}</div>
+        <div>Meta: <strong>${rotinaFmt(metaSonoMin)}</strong> por noite. Sua rotina esta semana: <strong>${rotinaFmt(semAtual.sonoMedia)}</strong> em média${sonoOk ? ' — meta atingida! ✅' : ` — faltam <strong>${rotinaFmt(difSono)}</strong> por noite.`}</div>
       </div>
-      <div style="font-size:0.78rem;color:var(--text2)">Dia de trabalho: ${rotinaFmt(sonoTrab)} · Dia de folga: ${rotinaFmt(sonoFolga)}. Para mudar, edite o bloco de <strong>Sono</strong> em “Meu dia”.</div>
+      <div style="font-size:0.78rem;color:var(--text2)">Dia útil: ${rotinaFmt(sonoUtil)} · Fim de semana/feriado: ${rotinaFmt(sonoFim)} · Folga: ${rotinaFmt(sonoFolga)}. Para mudar, edite o bloco de <strong>Sono</strong> em “Meu dia”.</div>
     </div>`
 
   const rodape = `
@@ -8781,7 +9076,7 @@ function renderRotina() {
       <div class="dash-hero-titulo">Sua escala do dia a dia</div>
       <div class="dash-hero-sub">Monte sua rotina e veja quanto tempo sobra para estudar.</div>
     </div>
-    ${cards}${cardDia}${cardSemana}${cardSono}${rodape}`
+    ${cards}${cardDia}${cardEscala}${cardFeriados}${cardSono}${rodape}`
 }
 
 function rotinaSelecionarModelo(m) {
@@ -8789,12 +9084,45 @@ function rotinaSelecionarModelo(m) {
   renderRotina()
 }
 
-async function rotinaDefinirDia(i, modelo) {
-  const cfg = getRotina()
-  if (cfg.semana[i] === modelo) return
-  cfg.semana[i] = modelo
+async function rotinaAlternarFolga(sem, idx) {
+  const e = getRotina().escala
+  const chave = sem === 'A' ? 'folgaA' : 'folgaB'
+  e[chave] = e[chave].includes(idx) ? e[chave].filter(x => x !== idx) : [...e[chave], idx].sort((x, y) => x - y)
   renderRotina()
-  if (await rotinaSalvar()) notif(`✅ ${ROTINA_DIAS[i]} agora é ${modelo === 'folga' ? 'folga' : 'dia de trabalho'}`)
+  if (await rotinaSalvar()) notif(`✅ Folgas da Semana ${sem} salvas`)
+}
+
+async function rotinaSalvarInicioA() {
+  const v = document.getElementById('rotina-inicio-a').value
+  if (!rotinaISOValida(v)) { notif('Informe uma data válida!', 'error'); return }
+  getRotina().escala.inicioA = v
+  renderRotina()
+  if (await rotinaSalvar()) notif('✅ Início da Semana A salvo!')
+}
+
+async function rotinaAdicionarFeriado() {
+  const data = document.getElementById('rotina-fer-data').value
+  const nome = document.getElementById('rotina-fer-nome').value.trim()
+  const todoAno = document.getElementById('rotina-fer-todoano').checked
+  if (!rotinaISOValida(data)) { notif('Escolha a data do feriado!', 'error'); return }
+  const chaveData = todoAno ? data.slice(5) : data
+  const cfg = getRotina()
+  if (cfg.feriados.some(f => f.data === chaveData)) { notif('Esse feriado já está na lista!', 'error'); return }
+  cfg.feriados.push({ id: 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), data: chaveData, nome: nome || 'Feriado' })
+  rotinaFeriadosAberto = true
+  renderRotina()
+  if (await rotinaSalvar()) notif('✅ Feriado adicionado!')
+}
+
+async function rotinaRemoverFeriado(id) {
+  const cfg = getRotina()
+  const f = cfg.feriados.find(x => x.id === id)
+  if (!f) return
+  if (!confirm(`Remover o feriado "${f.nome}"?`)) return
+  cfg.feriados = cfg.feriados.filter(x => x.id !== id)
+  rotinaFeriadosAberto = true
+  renderRotina()
+  if (await rotinaSalvar()) notif('🗑️ Feriado removido')
 }
 
 async function rotinaSalvarMetaSono() {
@@ -8887,7 +9215,7 @@ async function rotinaExcluirBloco(id) {
 }
 
 async function rotinaRestaurarPadrao() {
-  if (!confirm('Voltar toda a rotina (blocos, semana e meta de sono) para a configuração inicial?\nO que você editou será substituído.')) return
+  if (!confirm('Voltar toda a rotina (blocos, escala, feriados e meta de sono) para a configuração inicial?\nO que você editou será substituído.')) return
   rotinaCfg = rotinaPadrao()
   renderRotina()
   if (await rotinaSalvar()) notif('✅ Rotina inicial restaurada')
