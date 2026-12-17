@@ -567,6 +567,10 @@
   .rot-dia-nums { display: flex; gap: 14px; font-size: 0.8rem; font-weight: 600; margin-left: auto; }
 
 
+  .menu-copiar-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 8px 12px; background: none; border: none; color: var(--text); text-align: left; font-size: 0.85rem; border-radius: 8px; cursor: pointer; font-family: inherit; }
+  .menu-copiar-item i { color: var(--accent); width: 16px; text-align: center; }
+  .menu-copiar-item:hover { background: var(--surface2); }
+
   /* ---- Histórico de Cadastro em destaque ---- */
   .hist-destaque { border: 1.5px solid #a855f7; box-shadow: 0 0 0 4px rgba(168,85,247,0.10); }
   .hist-seg { display: flex; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 3px; gap: 3px; margin-bottom: 14px; }
@@ -1330,7 +1334,14 @@ for each row execute function restringir_cadastro_email();</pre>
           <button type="button" onmousedown="event.preventDefault()" onclick="formatarSelecaoAtiva('bold')" title="Negrito" style="width:32px;height:28px;border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:6px;cursor:pointer;font-weight:800">B</button>
           <button type="button" onmousedown="event.preventDefault()" onclick="formatarSelecaoAtiva('underline')" title="Sublinhado" style="width:32px;height:28px;border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:6px;cursor:pointer;text-decoration:underline">S</button>
           <span style="font-size:0.7rem;color:var(--text2)">Selecione um trecho de qualquer alternativa abaixo pra deixar em negrito/sublinhado</span>
-          <button type="button" onmousedown="event.preventDefault()" onclick="copiarAlternativasCadastro()" title="Copiar as alternativas preenchidas (A) ..., B) ...)" style="margin-left:auto;height:28px;padding:0 10px;border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:6px;cursor:pointer;font-size:0.75rem"><i class="fas fa-copy"></i> Copiar alternativas</button>
+          <div id="menu-copiar-wrap" style="margin-left:auto;position:relative">
+            <button type="button" onmousedown="event.preventDefault()" onclick="toggleMenuCopiar()" title="Copiar a questão preenchida (escolha o que copiar)" aria-haspopup="true" style="height:28px;padding:0 10px;border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:6px;cursor:pointer;font-size:0.75rem"><i class="fas fa-copy"></i> Copiar <i class="fas fa-chevron-down" style="font-size:0.6rem;margin-left:2px"></i></button>
+            <div id="menu-copiar" style="display:none;position:absolute;right:0;top:34px;z-index:50;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:6px;min-width:290px;box-shadow:0 8px 24px rgba(0,0,0,0.45)">
+              <button type="button" class="menu-copiar-item" onmousedown="event.preventDefault()" onclick="copiarCadastro('alts')"><i class="fas fa-list-ol"></i> Copiar somente alternativas</button>
+              <button type="button" class="menu-copiar-item" onmousedown="event.preventDefault()" onclick="copiarCadastro('alts_enun')"><i class="fas fa-align-left"></i> Alternativas e enunciado</button>
+              <button type="button" class="menu-copiar-item" onmousedown="event.preventDefault()" onclick="copiarCadastro('tudo')"><i class="fas fa-file-alt"></i> Alternativas, enunciado e texto</button>
+            </div>
+          </div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px">
           <div style="display:flex;align-items:center;gap:8px">
@@ -1651,6 +1662,9 @@ for each row execute function restringir_cadastro_email();</pre>
       <div id="flash-card-atual"></div>
 
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn btn-ghost" onclick="voltarFlashcard()" id="btn-anterior-flash">
+          <i class="fas fa-backward"></i> Anterior
+        </button>
         <button class="btn btn-ghost" onclick="pularFlashcard()" id="btn-pular-flash">
           <i class="fas fa-forward"></i> Pular
         </button>
@@ -4578,19 +4592,72 @@ function toggleFlashDif(btn, valor) {
   flashDifSelecionadas = flashDifSelecionadas.includes(valor) ? flashDifSelecionadas.filter(v => v !== valor) : [...flashDifSelecionadas, valor]
 }
 
-// Copia as alternativas preenchidas no cadastro, uma por linha: "A) texto"
-function copiarAlternativasCadastro() {
-  const linhas = ['A', 'B', 'C', 'D', 'E']
+// ===== COPIAR DO CADASTRO (alternativas / + enunciado / + texto de apoio) =====
+// Alternativas preenchidas, uma por linha: "A) texto"
+function alternativasCadastroTexto() {
+  return ['A', 'B', 'C', 'D', 'E']
     .map(l => ({ l, t: (document.getElementById('alt-' + l.toLowerCase()).innerText || '').replace(/\s+/g, ' ').trim() }))
     .filter(x => x.t)
     .map(x => `${x.l}) ${x.t}`)
-  if (!linhas.length) { notif('Preencha ao menos uma alternativa pra copiar!', 'error'); return }
-  navigator.clipboard.writeText(linhas.join('\n')).then(() => {
-    notif('✅ Alternativas copiadas!')
+    .join('\n')
+}
+
+// Texto de um campo editável (enunciado / texto de apoio) mantendo parágrafos e quebras
+// de linha — funciona mesmo com o bloco escondido (o texto de apoio começa recolhido).
+function textoDoEditorCadastro(id) {
+  const el = document.getElementById(id)
+  if (!el) return ''
+  const clone = el.cloneNode(true)
+  clone.querySelectorAll('script, style').forEach(x => x.remove())
+  clone.querySelectorAll('br').forEach(b => b.replaceWith('\n'))
+  clone.querySelectorAll('p, div, li, h1, h2, h3, h4, h5, h6, blockquote').forEach(b => b.append('\n'))
+  return (clone.textContent || '')
+    .replace(/\u00a0/g, ' ')
+    .split('\n').map(l => l.trim()).join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+}
+
+function juntarNomes(lista) {
+  return lista.length > 1 ? lista.slice(0, -1).join(', ') + ' e ' + lista[lista.length - 1] : lista[0]
+}
+
+// modo: 'alts' (só alternativas) | 'alts_enun' (enunciado + alternativas) | 'tudo' (texto + enunciado + alternativas)
+// Ordem do que vai pra área de transferência: texto de apoio → enunciado → alternativas (a ordem da prova).
+function copiarCadastro(modo) {
+  fecharMenuCopiar()
+  const apoio = modo === 'tudo' ? textoDoEditorCadastro('texto-apoio-questao') : ''
+  const enun = modo === 'alts' ? '' : textoDoEditorCadastro('enunciado-questao')
+  const alts = alternativasCadastroTexto()
+  const partes = [], nomes = []
+  if (apoio) { partes.push(apoio); nomes.push('texto') }
+  if (enun) { partes.push(enun); nomes.push('enunciado') }
+  if (alts) { partes.push(alts); nomes.push('alternativas') }
+  if (!partes.length) {
+    notif(modo === 'alts' ? 'Preencha ao menos uma alternativa pra copiar!' : 'Não há nada preenchido pra copiar!', 'error')
+    return
+  }
+  navigator.clipboard.writeText(partes.join('\n\n')).then(() => {
+    notif(modo === 'alts' ? '✅ Alternativas copiadas!' : `✅ Copiado: ${juntarNomes(nomes)}`)
   }).catch(() => {
     notif('Não consegui copiar — tente de novo.', 'error')
   })
 }
+
+// (mantida por compatibilidade: copia só as alternativas)
+function copiarAlternativasCadastro() { copiarCadastro('alts') }
+
+function toggleMenuCopiar() {
+  const m = document.getElementById('menu-copiar')
+  if (m) m.style.display = m.style.display === 'block' ? 'none' : 'block'
+}
+function fecharMenuCopiar() {
+  const m = document.getElementById('menu-copiar')
+  if (m) m.style.display = 'none'
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('#menu-copiar-wrap')) fecharMenuCopiar()
+})
 
 // Destaca em vermelho um campo obrigatório que ficou em branco, até o
 // usuário interagir com ele (digitar, clicar ou focar) — aí o destaque some.
@@ -5539,6 +5606,7 @@ let flashRiscadas = new Set()
 let simuladoRestante = 0
 let simuladoTimerPausado = false
 let flashEscolha = null
+let flashHistorico = {}   // respostas já dadas neste rodada, por posição do card (pra "Anterior" não contar duas vezes)
 let simuladoTimerInterval = null
 
 function toggleSimuladoMateria(btn, nome) {
@@ -5984,6 +6052,7 @@ function iniciarFlashcards() {
 
   flashLista = lista.sort(() => Math.random() - 0.5)
   flashIdx = 0; flashAcertos = 0; flashErros = 0; flashRespondida = false
+  flashHistorico = {}
 
   document.getElementById('flash-config').style.display = 'none'
   document.getElementById('flash-ativo').style.display = 'block'
@@ -5998,6 +6067,8 @@ function atualizarBarraFlash() {
     `Card ${flashIdx + 1} de ${flashLista.length} — ✅ ${flashAcertos} acertos · ❌ ${flashErros} erros`
   const btnPular = document.getElementById('btn-pular-flash')
   if (btnPular) btnPular.disabled = flashIdx >= flashLista.length - 1
+  const btnAnterior = document.getElementById('btn-anterior-flash')
+  if (btnAnterior) btnAnterior.disabled = flashIdx <= 0
 }
 
 function montarCardFlash(q) {
@@ -6034,10 +6105,50 @@ function renderFlashcard() {
   flashRiscadas = new Set()
   document.getElementById('flash-acoes').style.display = 'none'
   document.getElementById('flash-feedback').innerHTML = ''
+  const btnProxima = document.querySelector('#flash-acoes .btn-primary')
+  if (btnProxima) btnProxima.style.display = ''
   atualizarBarraFlash()
 
   const q = flashLista[flashIdx]
   document.getElementById('flash-card-atual').innerHTML = montarCardFlash(q)
+  restaurarRespostaFlash(q)
+}
+
+// Se esse card já foi respondido nesta rodada (ex.: voltou com "Anterior"), mostra de novo
+// a resposta e o resultado — sem contar acerto/erro de novo.
+function restaurarRespostaFlash(q) {
+  const h = flashHistorico[flashIdx]
+  if (!h) return
+  flashRespondida = true
+  if (h.tipo === 'alt') {
+    flashEscolha = h.escolha
+    reaplicarMarcasFlash(q)
+    document.getElementById('flash-acoes').style.display = 'block'
+  } else {
+    flashMostrarSemAlt(q, h.acertou)
+  }
+}
+
+// Card sem alternativas: mostra o gabarito e ("Você acertou?" se ainda não respondeu, ou o resultado)
+function flashMostrarSemAlt(q, acertou) {
+  const card = document.getElementById('flash-card-atual').querySelector('.simulado-card')
+  card.innerHTML += htmlGabaritoSemAlternativa(q, 'rgba(234,179,8,0.1)', 'var(--yellow)')
+  const proxima = document.querySelector('#flash-acoes .btn-primary')
+  if (acertou === null || acertou === undefined) {
+    document.getElementById('flash-feedback').innerHTML = `
+    <div style="font-size:0.9rem;font-weight:600;margin-bottom:8px;color:var(--text2)">Você acertou?</div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-success" onclick="confirmarFlashSemAlternativa(true)"><i class="fas fa-check"></i> Sim!</button>
+      <button class="btn btn-danger" onclick="confirmarFlashSemAlternativa(false)"><i class="fas fa-times"></i> Não</button>
+    </div>`
+    if (proxima) proxima.style.display = 'none'
+  } else {
+    document.getElementById('flash-feedback').innerHTML = acertou
+      ? `<div class="simulado-feedback-box acerto">✅ Ótimo! Marcada como dominada!</div>`
+      : `<div class="simulado-feedback-box erro">❌ Voltou para pendente. Continue praticando!</div>`
+    if (proxima) proxima.style.display = 'inline-flex'
+  }
+  document.getElementById('flash-acoes').style.display = 'block'
 }
 
 // Depois de editar uma questão JÁ respondida, devolve ao card as marcas de certo/errado
@@ -6064,6 +6175,7 @@ async function responderFlashAlternativa(escolha) {
   if (flashRiscadas.has(escolha)) { notif('Essa alternativa está riscada — tire o risco (botão ao lado) se quiser marcá-la.', 'error'); return }
   flashRespondida = true
   flashEscolha = escolha
+  flashHistorico[flashIdx] = { tipo: 'alt', escolha }
 
   const q = flashLista[flashIdx]
   const acertou = escolha === q.gabarito
@@ -6099,21 +6211,13 @@ async function responderFlashAlternativa(escolha) {
 function responderFlashSemAlternativa() {
   if (flashRespondida) return
   flashRespondida = true
-  const q = flashLista[flashIdx]
-  const card = document.getElementById('flash-card-atual').querySelector('.simulado-card')
-  card.innerHTML += htmlGabaritoSemAlternativa(q, 'rgba(234,179,8,0.1)', 'var(--yellow)')
-  document.getElementById('flash-feedback').innerHTML = `
-    <div style="font-size:0.9rem;font-weight:600;margin-bottom:8px;color:var(--text2)">Você acertou?</div>
-    <div style="display:flex;gap:10px">
-      <button class="btn btn-success" onclick="confirmarFlashSemAlternativa(true)"><i class="fas fa-check"></i> Sim!</button>
-      <button class="btn btn-danger" onclick="confirmarFlashSemAlternativa(false)"><i class="fas fa-times"></i> Não</button>
-    </div>`
-  document.getElementById('flash-acoes').style.display = 'block'
-  document.querySelector('#flash-acoes .btn-primary').style.display = 'none'
+  flashHistorico[flashIdx] = { tipo: 'sem', acertou: null }
+  flashMostrarSemAlt(flashLista[flashIdx], null)
 }
 
 function confirmarFlashSemAlternativa(acertou) {
   const q = flashLista[flashIdx]
+  if (flashHistorico[flashIdx]) flashHistorico[flashIdx].acertou = acertou
   if (acertou) {
     flashAcertos++
     atualizarDominada(q.id, true)
@@ -6129,6 +6233,13 @@ function confirmarFlashSemAlternativa(acertou) {
 function pularFlashcard() {
   if (flashIdx >= flashLista.length - 1) return
   flashIdx++
+  renderFlashcard()
+}
+
+// Volta pra questão anterior (mostra de novo a resposta que você deu, sem contar de novo)
+function voltarFlashcard() {
+  if (flashIdx <= 0) return
+  flashIdx--
   renderFlashcard()
 }
 
@@ -6150,6 +6261,7 @@ function proximoFlashcard() {
 }
 
 function resetFlashcards() {
+  flashHistorico = {}
   flashMatSelecionadas = []
   flashTemasSelecionados = []
   flashDifSelecionadas = []
